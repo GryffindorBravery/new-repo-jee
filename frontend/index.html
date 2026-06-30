@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Intelligent Counselling Pipeline — Find Your Perfect Engineering College</title>
+  <meta name="description" content="Intelligent JEE counselling pipeline — quota-aware filtering, adaptive interest questionnaire, and AI-powered recommendations with full explainability." />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    input, select { font-family: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* ── Animations ── */
+    @keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes slideUp  { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+    @keyframes slideRight { from { opacity: 0; transform: translateX(-16px) } to { opacity: 1; transform: translateX(0) } }
+    @keyframes scaleIn  { from { opacity: 0; transform: scale(0.92) } to { opacity: 1; transform: scale(1) } }
+    @keyframes pulseSoft { 0%,100% { opacity:1 } 50% { opacity:0.55 } }
+    @keyframes shimmer  { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .anim-fade   { animation: fadeIn 0.3s ease-out both; }
+    .anim-slide  { animation: slideUp 0.4s cubic-bezier(0.22,1,0.36,1) both; }
+    .anim-scale  { animation: scaleIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .anim-pulse  { animation: pulseSoft 2s ease-in-out infinite; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* ── View System ── */
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    /* ── Hero Gradient ── */
+    .hero-bg {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 70%, #6366f1 100%);
+    }
+
+    /* ── Layout Utilities ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    .container-sm { max-width: 680px; margin: 0 auto; padding: 0 1rem; }
+    .container-md { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .w-full { width: 100%; }
+    .hidden { display: none !important; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+    .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-60 { max-height: 15rem; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .sticky-top { position: sticky; top: 0; }
+
+    /* ── Grid ── */
+    .grid { display: grid; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ── Score row (dot-leader, inline label…value) ── */
+    .score-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+    .score-row { display: flex; align-items: baseline; gap: 0.4rem; font-size: 0.8125rem; }
+    .score-row .score-label { color: #64748b; font-weight: 600; white-space: nowrap; }
+    .score-row .score-dots { flex: 1 1 auto; border-bottom: 1px dotted #cbd5e1; height: 0.6em; min-width: 0.75rem; }
+    .score-row .score-value { font-weight: 700; white-space: nowrap; }
+
+    /* ── Typography ── */
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-5xl { font-size: 3rem; }
+    .text-6xl { font-size: 3.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .underline { text-decoration: underline; }
+
+    /* ── Colors ── */
+    .text-white { color: white; }
+    .text-white-80 { color: rgba(255,255,255,0.8); }
+    .text-white-70 { color: rgba(255,255,255,0.7); }
+    .text-white-60 { color: rgba(255,255,255,0.6); }
+    .text-white-50 { color: rgba(255,255,255,0.5); }
+    .text-gray-400 { color: #94a3b8; }
+    .text-gray-500 { color: #64748b; }
+    .text-gray-600 { color: #475569; }
+    .text-gray-700 { color: #334155; }
+    .text-gray-800 { color: #1e293b; }
+    .text-gray-900 { color: #0f172a; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-indigo-800 { color: #3730a3; }
+    .text-red-500 { color: #ef4444; }
+    .text-pink-600 { color: #db2777; }
+    .text-pink-700 { color: #be185d; }
+    .text-emerald-700 { color: #047857; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-yellow-800 { color: #854d0e; }
+    .text-green-600 { color: #16a34a; }
+    .text-green-700 { color: #15803d; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-800 { color: #1e40af; }
+    .text-purple-800 { color: #5b21b6; }
+    .text-purple-900 { color: #4c1d95; }
+
+    .bg-white { background: white; }
+    .bg-gray-50 { background: #f8fafc; }
+    .bg-gray-100 { background: #f1f5f9; }
+    .bg-gray-900 { background: #0f172a; }
+    .bg-indigo-50 { background: #eef2ff; }
+    .bg-indigo-600 { background: #4f46e5; }
+    .bg-indigo-700 { background: #4338ca; }
+    .bg-red-50 { background: #fef2f2; }
+    .bg-pink-50 { background: #fdf2f8; }
+    .bg-emerald-50 { background: #ecfdf5; }
+    .bg-amber-50 { background: #fffbeb; }
+    .bg-yellow-50 { background: #fefce8; }
+    .bg-blue-50 { background: #eff6ff; }
+    .bg-purple-50 { background: #f5f3ff; }
+    .bg-green-50 { background: #f0fdf4; }
+
+    /* ── Stat Pill ── */
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px; padding: 6px 14px;
+      color: white; font-size: 14px; font-weight: 500;
+    }
+
+    /* ── Band Pills ── */
+    .band-pill { display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+    .pill-DREAM    { background:#d1fae5; color:#065f46; }
+    .pill-SAFE     { background:#dbeafe; color:#1e40af; }
+    .pill-MODERATE { background:#fef3c7; color:#92400e; }
+    .pill-REACH    { background:#ffedd5; color:#9a3412; }
+    .pill-OUT      { background:#fee2e2; color:#991b1b; }
+
+    /* ── Band Row BG ── */
+    .band-row-DREAM    { background: #ecfdf5; border-left: 4px solid #10b981; }
+    .band-row-SAFE     { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .band-row-MODERATE { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .band-row-REACH    { background: #fff7ed; border-left: 4px solid #f97316; }
+    .band-row-OUT      { background: #fef2f2; border-left: 4px solid #ef4444; }
+    .band-header-DREAM    { background: #ecfdf5; border-bottom: 4px solid #10b981; }
+    .band-header-SAFE     { background: #eff6ff; border-bottom: 4px solid #3b82f6; }
+    .band-header-MODERATE { background: #fffbeb; border-bottom: 4px solid #f59e0b; }
+    .band-header-REACH    { background: #fff7ed; border-bottom: 4px solid #f97316; }
+    .band-header-OUT      { background: #fef2f2; border-bottom: 4px solid #ef4444; }
+
+    /* ── Prob Bar ── */
+    .prob-bar { height: 6px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+
+    /* ── Card Lift ── */
+    .card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+    /* ── XAI Panel ── */
+    .xai-panel { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .xai-panel.open { max-height: 900px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; font-weight: 700; border-radius: 12px;
+      transition: all 0.15s ease; padding: 0.75rem 1.5rem; font-size: 1rem;
+    }
+    .btn-primary { background: #4f46e5; color: white; }
+    .btn-primary:hover { background: #4338ca; box-shadow: 0 4px 16px rgba(79,70,229,0.4); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-ghost { background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.4); color: white; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.25); }
+    .btn-lg { padding: 1rem 2rem; font-size: 1.125rem; border-radius: 16px; }
+    .btn-white { background: white; color: #4338ca; font-weight: 700; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .btn-white:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.25); transform: translateY(-2px); }
+    .btn-outline { border: 2px solid #e2e8f0; color: #475569; border-radius: 12px; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 600; transition: all 0.15s; }
+    .btn-outline:hover { border-color: #4f46e5; color: #4f46e5; }
+    .btn-dark { background: #1e293b; color: white; border-radius: 12px; padding: 0.75rem 1.5rem; font-weight: 600; }
+    .btn-dark:hover { background: #0f172a; }
+
+    /* ── Form Controls ── */
+    .input {
+      width: 100%; height: 48px; padding: 0 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px; font-size: 1rem;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+    .label { display: block; font-size: 0.875rem; font-weight: 700; color: #334155; margin-bottom: 0.375rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .hint { font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem; }
+
+    /* ── Cards ── */
+    .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); }
+    .card-2xl { border-radius: 24px; padding: 2.5rem; }
+    .shadow-xl { box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+    /* ── Interest Option (toggle chips) ── */
+    .interest-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border-radius: 12px;
+      border: 2px solid #e2e8f0; background: white;
+      font-size: 0.8125rem; font-weight: 600; color: #475569;
+      cursor: pointer; transition: all 0.15s; text-align: left;
+    }
+    .interest-chip.selected { border-color: #4f46e5; background: #eef2ff; color: #4338ca; }
+    .interest-chip:hover:not(.selected) { border-color: #c7d2fe; }
+    .interest-chip .emoji { font-size: 1rem; flex-shrink: 0; }
+
+    /* ── Gender Toggle ── */
+    .gender-btn {
+      flex: 1; height: 48px; display: flex; align-items: center; justify-content: center;
+      border-radius: 12px; border: 2px solid #e2e8f0; font-weight: 700; font-size: 0.9375rem;
+      transition: all 0.15s; background: rgba(255,255,255,0.9); color: #475569;
+    }
+    .gender-btn.selected { border-color: #4f46e5; background: #eef2ff; color: #4338ca; }
+    .gender-btn:hover:not(.selected) { border-color: #c7d2fe; }
+
+    /* ── Dropdown ── */
+    .dropdown {
+      position: absolute; z-index: 20; width: 100%; margin-top: 4px;
+      background: white; border: 1px solid #e2e8f0; border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 12rem; overflow-y: auto;
+    }
+    .dropdown-item {
+      width: 100%; text-align: left; padding: 0.625rem 1rem;
+      font-size: 0.875rem; background: white; color: #1e293b;
+      transition: background 0.1s;
+    }
+    .dropdown-item:hover { background: #eef2ff; }
+
+    /* ── Progress bar ── */
+    .progress-track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: white; border-radius: 99px; transition: width 0.7s ease; }
+
+    /* ── Option Cards (questionnaire) ── */
+    .option-card {
+      width: 100%; text-align: left; background: white;
+      border: 2px solid transparent; border-radius: 16px;
+      padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: all 0.18s ease; cursor: pointer;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: #a5b4fc; box-shadow: 0 6px 20px rgba(99,102,241,0.15);
+      transform: translateY(-2px);
+    }
+    .option-card:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Tabs ── */
+    .tab-bar {
+      display: flex; border-bottom: 1px solid #e2e8f0;
+      background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 0.875rem 1.25rem; font-weight: 600; font-size: 0.875rem;
+      border-bottom: 2px solid transparent; color: #64748b;
+      transition: all 0.15s; white-space: nowrap; background: white;
+    }
+    .tab-btn.active { border-bottom-color: #4f46e5; color: #4338ca; background: #eef2ff; }
+    .tab-btn:hover:not(.active) { color: #1e293b; border-bottom-color: #e2e8f0; }
+
+    /* ── Band Filter Pills ── */
+    .band-filter {
+      padding: 0.375rem 1rem; border-radius: 999px; font-size: 0.875rem;
+      font-weight: 700; border: 2px solid #e2e8f0;
+      background: white; color: #475569; transition: all 0.15s;
+    }
+    .band-filter.active { background: #4f46e5; border-color: #4f46e5; color: white; box-shadow: 0 2px 8px rgba(79,70,229,0.3); }
+    .band-filter:hover:not(.active) { border-color: #a5b4fc; }
+
+    /* ── Institute Group ── */
+    .institute-group {
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 0.75rem; overflow: hidden;
+    }
+    .institute-header {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; background: white; transition: background 0.1s; cursor: pointer;
+    }
+    .institute-header:hover { background: #f8fafc; }
+
+    /* ── Rec Card ── */
+    .rec-card {
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 1rem; overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .rec-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+    /* ── Badge ── */
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-indigo { background: #e0e7ff; color: #3730a3; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+    .badge-pink { background: #fce7f3; color: #9d174d; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+
+    /* ── Alert Boxes ── */
+    .alert { border-radius: 12px; padding: 1rem; font-size: 0.875rem; }
+    .alert-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .alert-yellow { background: #fefce8; border: 1px solid #fde047; color: #854d0e; }
+    .alert-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+    .alert-red { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-green { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .alert-purple { background: #f5f3ff; border: 1px solid #ddd6fe; color: #4c1d95; }
+    .alert-indigo { background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; }
+    .alert-pink { background: #fdf2f8; border: 1px solid #fbcfe8; color: #9d174d; }
+    .alert-emerald { background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b; }
+
+    /* ── Spinners ── */
+    .spinner {
+      display: inline-block; width: 20px; height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: white; border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* ── Drag zone ── */
+    .drop-zone {
+      border: 3px dashed #cbd5e1; border-radius: 16px;
+      padding: 3rem 2rem; text-align: center; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: #4f46e5; background: #eef2ff; }
+
+    /* ── Modal ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.6); display: flex;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px;
+      max-width: 680px; width: 100%; max-height: 90vh;
+      overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    }
+
+    /* ── Cluster Score Bar ── */
+    .cluster-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .cluster-label { font-size: 0.75rem; color: #475569; width: 7rem; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cluster-emoji { font-size: 0.875rem; width: 1.25rem; text-align: center; flex-shrink: 0; }
+    .cluster-pct { font-size: 0.75rem; font-weight: 700; color: #64748b; width: 2.5rem; text-align: right; flex-shrink: 0; }
+
+    /* ── Spinning loading state ── */
+    .loading-screen {
+      min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; flex-direction: column; gap: 1rem;
+    }
+
+    /* ── Footer ── */
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem 1rem; font-size: 0.75rem; }
+
+    /* ── Features grid card ── */
+    .feature-card {
+      border-radius: 16px; padding: 1.25rem; border: 1px solid;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .feature-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+    /* ── Step card ── */
+    .step-num {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #4f46e5; color: white; font-weight: 900;
+      font-size: 1.25rem; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Tooltip ── */
+    [data-tip] { position: relative; }
+    [data-tip]:hover::after {
+      content: attr(data-tip); position: absolute; z-index: 60;
+      bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: white;
+      font-size: 12px; padding: 4px 8px; border-radius: 6px;
+      white-space: nowrap; pointer-events: none;
+    }
+
+    /* ── Supernumerary card ── */
+    .supra-card { background: white; border: 1px solid #fbcfe8; border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+
+    /* ── Back link ── */
+    .back-link { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 0.875rem; cursor: pointer; transition: color 0.15s; padding: 0; display: block; margin-bottom: 1rem; }
+    .back-link:hover { color: white; }
+
+    /* ── Branch track pill ── */
+    .branch-track { background: rgba(255,255,255,0.2); color: white; font-size: 0.75rem; padding: 2px 12px; border-radius: 999px; font-weight: 600; }
+
+    /* ── Scrollable interests grid ── */
+    .interests-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-height: 15rem; overflow-y: auto; padding-right: 2px; }
+
+    /* ── Show more button ── */
+    .show-more {
+      width: 100%; padding: 0.75rem; border: 2px dashed #a5b4fc;
+      border-radius: 12px; color: #4f46e5; font-weight: 700;
+      font-size: 0.875rem; background: white; transition: all 0.15s;
+      margin-top: 0.5rem;
+    }
+    .show-more:hover { background: #eef2ff; }
+
+    /* ── Charts container ── */
+    .chart-wrap { position: relative; height: 220px; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VIEW: HOME
+═══════════════════════════════════════════════════════════════════ -->
+<div id="view-home" class="view active">
+  <div class="hero-bg" style="position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:.2;background:radial-gradient(circle at 20% 80%,#818cf8,transparent 50%),radial-gradient(circle at 80% 20%,#a78bfa,transparent 50%);"></div>
+    <div class="container" style="padding-top:5rem;padding-bottom:5rem;text-align:center;position:relative;">
+      <div class="anim-fade" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500;margin-bottom:1.5rem;">
+        🏆 UTMT Competition Entry — INR 10k Award
+      </div>
+      <h1 class="anim-slide font-black text-white" style="font-size:clamp(2.25rem,5vw,3.75rem);line-height:1.1;margin-bottom:1.25rem;">
+        Find Your Perfect<br><span style="color:#a5b4fc;">Engineering College</span>
+      </h1>
+      <p class="anim-slide delay-1 text-white-80" style="font-size:1.125rem;max-width:44rem;margin:0 auto 2rem;line-height:1.625;">
+        Intelligent JEE counselling pipeline — quota-aware filtering, adaptive interest questionnaire, and AI-powered recommendations with full explainability.
+      </p>
+      <!-- Stats -->
+      <div class="anim-slide delay-2 flex flex-wrap justify-center gap-3" style="margin-bottom:2.5rem;">
+        <span class="stat-pill">🏛️ <strong>128</strong> Institutes</span>
+        <span class="stat-pill">📊 <strong>2,410</strong> Data Points</span>
+        <span class="stat-pill">📚 <strong>253</strong> Programs</span>
+        <span class="stat-pill">⚖️ <strong>6</strong> Quota Types</span>
+      </div>
+      <!-- CTA -->
+      <div class="anim-slide delay-3 flex flex-wrap justify-center gap-4">
+        <button class="btn btn-white btn-lg" onclick="navigate('questionnaire')">🧠 Start Adaptive Questionnaire</button>
+        <button class="btn btn-ghost btn-lg" onclick="navigate('predict')">⚡ Quick Predict</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <section class="py-16" style="background:#fff;">
+    <div class="container-md">
+      <h2 class="font-black text-center text-gray-900" style="font-size:1.875rem;margin-bottom:0.5rem;">How It Works</h2>
+      <p class="text-center text-gray-500" style="margin-bottom:2.5rem;">Three steps to your personalized college shortlist</p>
+      <div class="grid grid-3" style="gap:1.5rem;position:relative;">
+        <div class="card p-6 card-hover anim-slide">
+          <div class="step-num">1</div>
+          <div style="font-size:2rem;margin:1rem 0 0.75rem;">💬</div>
+          <h3 class="font-bold text-gray-900 text-lg" style="margin-bottom:0.5rem;">Answer Interest Questions</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Our adaptive questionnaire learns about your goals, work style, and future plans through dynamic branching questions.</p>
+        </div>
+        <div class="card p-6 card-hover anim-slide delay-1">
+          <div class="step-num">2</div>
+          <div style="font-size:2rem;margin:1rem 0 0.75rem;">🎯</div>
+          <h3 class="font-bold text-gray-900 text-lg" style="margin-bottom:0.5rem;">Enter Your Ranks</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Provide your JEE Mains rank (required), JEE Advanced rank (optional for IITs), gender, and home state.</p>
+        </div>
+        <div class="card p-6 card-hover anim-slide delay-2">
+          <div class="step-num">3</div>
+          <div style="font-size:2rem;margin:1rem 0 0.75rem;">✨</div>
+          <h3 class="font-bold text-gray-900 text-lg" style="margin-bottom:0.5rem;">Get Personalized Results</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Receive institute-grouped eligibility results + AI-powered recommendations with full explainability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-gray-50">
+    <div class="container">
+      <h2 class="font-black text-center text-gray-900" style="font-size:1.875rem;margin-bottom:0.5rem;">What Makes This Different</h2>
+      <p class="text-center text-gray-500" style="margin-bottom:2.5rem;">No other open-source JEE predictor has all of these features</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;">
+        <div class="feature-card" style="background:#eef2ff;border-color:#c7d2fe;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#c7d2fe;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">🧠</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Adaptive Questionnaire</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">Dynamic branching questions that adapt to your answers — like a conversation, not a form.</p>
+        </div>
+        <div class="feature-card" style="background:#eff6ff;border-color:#bfdbfe;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#bfdbfe;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">⚖️</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Smart Quota Routing</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">Correct HS/OS/AI quota logic for IITs, NITs, IIITs &amp; GFTIs — not just a rank lookup table.</p>
+        </div>
+        <div class="feature-card" style="background:#ecfdf5;border-color:#a7f3d0;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#a7f3d0;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">🎯</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Band Classification</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">DREAM / SAFE / MODERATE / REACH bands with non-linear admission probability scores.</p>
+        </div>
+        <div class="feature-card" style="background:#f5f3ff;border-color:#ddd6fe;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#ddd6fe;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">🤖</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">AI Recommendations (XAI)</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">Interest-aligned picks with full explainability — know WHY each option is suggested.</p>
+        </div>
+        <div class="feature-card" style="background:#fffbeb;border-color:#fde68a;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#fde68a;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">📈</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Trend &amp; Career Insights</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">Market trend scores, flexibility index, and career trajectory for every recommendation.</p>
+        </div>
+        <div class="feature-card" style="background:#f0fdfa;border-color:#99f6e4;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#99f6e4;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">📤</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Live Cutoffs Data Update</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">Upload a new XLSX/CSV to refresh the dataset every prediction runs on — instantly.</p>
+        </div>
+        <div class="feature-card" style="background:#fff7ed;border-color:#fed7aa;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#fed7aa;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:0.75rem;">🏛️</div>
+          <h3 class="font-bold text-gray-900 text-sm" style="margin-bottom:0.25rem;">Institute-Grouped View</h3>
+          <p class="text-gray-600" style="font-size:0.75rem;line-height:1.5;">See all branches of an institute together — not scattered across a flat list.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Transparency -->
+  <section class="py-12">
+    <div class="container-sm">
+      <div class="alert-amber alert" style="border-radius:16px;padding:1.5rem;">
+        <h3 class="font-bold" style="font-size:1.125rem;margin-bottom:0.75rem;">⚠️ Data Transparency</h3>
+        <p style="margin-bottom:0.75rem;">This tool is powered by JEE 2025 cutoff data (OPEN category, Round 6 final). We believe in honest disclosure:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.375rem;">
+          <li>• Only OPEN category (no OBC/SC/ST/EWS data)</li>
+          <li>• 2025 data — cutoffs change annually</li>
+          <li>• Verify official results at josaa.nic.in</li>
+        </ul>
+        <p style="margin-top:1rem;font-size:0.75rem;font-weight:600;">Always cross-check at <a href="https://josaa.nic.in" target="_blank" rel="noopener" class="underline">josaa.nic.in</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Bottom -->
+  <section class="hero-bg py-16 text-center">
+    <h2 class="font-black text-white" style="font-size:1.875rem;margin-bottom:1rem;">Ready to find your college?</h2>
+    <p class="text-white-70" style="margin-bottom:2rem;">Takes ~3 minutes. No login required. Open source &amp; free.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <button class="btn btn-white btn-lg" onclick="navigate('questionnaire')">🚀 Start Now</button>
+      <button class="btn btn-ghost btn-lg" onclick="navigate('upload')">📊 Update Cutoffs Data</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>JEE Intelligent Counselling Pipeline v2.0 — Open Source • MIT License</p>
+    <p style="margin-top:4px;">Data source: atmabodha/OpenNLP • UTMT Competition Entry</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VIEW: QUESTIONNAIRE
+═══════════════════════════════════════════════════════════════════ -->
+<div id="view-questionnaire" class="view">
+  <!-- Loading screen -->
+  <div id="q-loading" class="hero-bg loading-screen">
+    <div class="text-center text-white anim-pulse">
+      <div style="font-size:3rem;margin-bottom:0.75rem;">🧠</div>
+      <p style="font-size:1.25rem;font-weight:600;">Setting up your questionnaire…</p>
+    </div>
+  </div>
+
+  <!-- Processing screen -->
+  <div id="q-processing" class="hero-bg loading-screen hidden">
+    <div class="text-center text-white">
+      <div class="anim-pulse" style="font-size:3rem;margin-bottom:0.75rem;">⚡</div>
+      <h2 class="font-black" style="font-size:1.75rem;margin-bottom:0.5rem;">Analyzing your profile…</h2>
+      <p class="text-white-70">Filtering 2,410 data points, scoring interest alignment…</p>
+    </div>
+  </div>
+
+  <!-- Main questionnaire -->
+  <div id="q-main" class="hidden" style="min-height:100vh;background:linear-gradient(to bottom,#1e1b4b,#3730a3);">
+    <!-- Nav -->
+    <div class="flex items-center justify-between px-4 py-4" style="max-width:700px;margin:0 auto;">
+      <button class="back-link" onclick="navigate('home')" style="margin-bottom:0;">← Back</button>
+      <span class="text-white-50 text-sm font-medium">JEE Counselling Pipeline</span>
+      <span id="q-stage-display" class="text-white-60 text-sm"></span>
+    </div>
+
+    <div style="max-width:700px;margin:0 auto;padding:0 1rem 3rem;">
+      <!-- Question phase -->
+      <div id="q-question-phase" class="anim-fade">
+        <!-- Progress -->
+        <div style="margin-bottom:1.5rem;">
+          <div class="progress-track"><div id="q-progress-fill" class="progress-fill" style="width:0%;"></div></div>
+          <div class="flex justify-between mt-1">
+            <span id="q-progress-label" class="text-white-50 text-xs"></span>
+            <span id="q-progress-pct" class="text-white-50 text-xs"></span>
+          </div>
+        </div>
+        <!-- Branch track -->
+        <div id="q-branch-track" class="hidden flex items-center gap-2 mb-4">
+          <span class="text-white-50 text-xs">Track:</span>
+          <span id="q-branch-label" class="branch-track"></span>
+        </div>
+        <!-- Question card -->
+        <div class="anim-slide" style="background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:16px;padding:1.5rem;margin-bottom:1rem;">
+          <h2 id="q-question-text" class="font-black text-white" style="font-size:1.5rem;line-height:1.3;"></h2>
+          <p id="q-question-help" class="text-white-70 text-sm mt-2 leading-relaxed"></p>
+        </div>
+        <!-- Options -->
+        <div id="q-options" class="anim-slide delay-1" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        <!-- Cluster preview -->
+        <div id="q-cluster-preview" class="hidden mt-6" style="background:rgba(255,255,255,.1);border-radius:12px;padding:1rem;">
+          <p class="text-white-50 text-xs font-medium uppercase tracking-wider mb-2">Interest signals so far</p>
+          <div id="q-cluster-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Rank phase -->
+      <div id="q-rank-phase" class="hidden">
+        <div class="text-center mb-8 anim-scale">
+          <div style="font-size:3.5rem;margin-bottom:0.75rem;">🎯</div>
+          <h2 class="font-black text-white" style="font-size:1.875rem;">Questionnaire Complete!</h2>
+          <p class="text-white-70 mt-2">Now enter your JEE ranks to get personalized results.</p>
+        </div>
+        <div class="card card-2xl shadow-xl p-6 anim-slide">
+          <!-- Interest summary -->
+          <div id="q-rank-interest-summary"></div>
+          <!-- Cluster scores -->
+          <div id="q-rank-cluster-scores" class="hidden mb-5 bg-gray-50" style="border-radius:12px;padding:1rem;">
+            <p class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-3">Your Interest Profile</p>
+            <div id="q-rank-cluster-bars"></div>
+          </div>
+          <!-- Rank form -->
+          <div id="q-rank-form"></div>
+          <button id="q-submit-btn" class="btn btn-primary w-full mt-6" style="font-size:1.125rem;padding:1rem;" onclick="submitQuestionnaire()">
+            🚀 Get My Recommendations
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VIEW: PREDICT
+═══════════════════════════════════════════════════════════════════ -->
+<div id="view-predict" class="view">
+  <div style="min-height:100vh;background:linear-gradient(to bottom,#1e1b4b,#3730a3);padding:2rem 1rem;">
+    <div style="max-width:520px;margin:0 auto;">
+      <!-- Header -->
+      <div class="text-center mb-8 anim-slide">
+        <button class="back-link" onclick="navigate('home')" style="display:block;margin:0 auto 1rem;">← Home</button>
+        <h1 class="font-black text-white" style="font-size:1.875rem;margin-bottom:0.5rem;">Quick Predict</h1>
+        <p class="text-white-60 text-sm">Know your interests already? Skip the questionnaire.</p>
+        <div style="margin-top:0.75rem;">
+          <button onclick="navigate('questionnaire')" style="color:#a5b4fc;font-size:0.875rem;text-decoration:underline;background:none;border:none;cursor:pointer;">
+            Or try the Adaptive Questionnaire for personalized AI picks →
+          </button>
+        </div>
+      </div>
+      <div class="card card-2xl shadow-xl p-6 anim-scale">
+        <!-- Mains Rank -->
+        <div class="form-group">
+          <label class="label">JEE Mains Rank <span style="color:#ef4444;">*</span></label>
+          <input id="p-mains-rank" type="number" class="input" placeholder="e.g. 5000" required />
+          <p class="hint">NIT / IIIT / GFTI filtering uses this rank</p>
+        </div>
+        <!-- Adv Rank -->
+        <div class="form-group">
+          <label class="label">JEE Advanced Rank <span style="font-weight:400;color:#94a3b8;font-size:0.75rem;">optional — for IITs</span></label>
+          <input id="p-adv-rank" type="number" class="input" placeholder="e.g. 1200 (leave blank to skip IITs)" />
+        </div>
+        <!-- Gender -->
+        <div class="form-group">
+          <label class="label">Gender <span style="color:#ef4444;">*</span></label>
+          <div class="flex gap-3">
+            <button id="p-gender-male" class="gender-btn selected" onclick="setGender('Male','p')">👨 Male</button>
+            <button id="p-gender-female" class="gender-btn" onclick="setGender('Female','p')">👩 Female</button>
+          </div>
+        </div>
+        <!-- Home State -->
+        <div class="form-group relative">
+          <label class="label">Home State <span style="color:#ef4444;">*</span> <span style="font-weight:400;color:#94a3b8;font-size:0.75rem;">where you gave Class 12 boards</span></label>
+          <input id="p-state-input" type="text" class="input" placeholder="Type to search your state…" autocomplete="off"
+            oninput="filterStates('p')" onfocus="openDropdown('p')" onblur="setTimeout(()=>closeDropdown('p'),200)" />
+          <div id="p-state-dropdown" class="dropdown hidden"></div>
+          <input id="p-state-val" type="hidden" />
+        </div>
+        <!-- Interests -->
+        <div class="form-group">
+          <label class="label">Select Your Interests <span style="font-weight:400;color:#94a3b8;font-size:0.75rem;">optional — for Section B recommendations</span></label>
+          <div class="interests-grid" id="p-interests-grid"></div>
+          <p id="p-interest-count" class="text-xs mt-2 font-medium" style="color:#4f46e5;"></p>
+        </div>
+        <!-- Submit -->
+        <button id="p-submit-btn" class="btn btn-primary w-full" style="font-size:1.125rem;padding:1rem;" onclick="submitPredict()">
+          🚀 Get Recommendations
+        </button>
+        <p id="p-error" class="hidden alert alert-red mt-3 text-sm"></p>
+      </div>
+      <p class="text-center text-white-50 text-xs mt-6">Results are based on JEE 2025 OPEN category data • Always verify at josaa.nic.in</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VIEW: RESULTS
+═══════════════════════════════════════════════════════════════════ -->
+<div id="view-results" class="view">
+  <!-- Header -->
+  <div class="hero-bg" style="padding:2rem 1rem;">
+    <div class="container">
+      <button class="back-link" onclick="navigate('home')">← Back to Home</button>
+      <h1 class="font-black text-white anim-fade" style="font-size:1.875rem;margin-bottom:0.5rem;">Your Personalized Results</h1>
+      <p id="r-summary-text" class="text-white-80 anim-slide delay-1"></p>
+      <div id="r-stat-pills" class="flex flex-wrap gap-3 mt-5 anim-slide delay-2"></div>
+      <div id="r-warnings" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="sticky-top z-30 bg-white" style="border-bottom:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+    <div class="container tab-bar" style="border-bottom:none;">
+      <button class="tab-btn active" id="tab-btn-overview" onclick="switchTab('overview')">📊 Overview</button>
+      <button class="tab-btn" id="tab-btn-A" onclick="switchTab('A')">🏛️ Eligibility</button>
+      <button class="tab-btn" id="tab-btn-B" onclick="switchTab('B')">⭐ Recommendations</button>
+    </div>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="container py-6">
+
+    <!-- Overview Tab -->
+    <div id="tab-overview" class="anim-fade">
+      <div id="r-ai-guidance" class="hidden mb-6 alert-indigo alert" style="border-radius:16px;padding:1.25rem;"></div>
+      <div class="alert-amber alert mb-6" style="border-radius:12px;">
+        ⚠️ <strong>Data note:</strong> Based on JEE 2025 OPEN category closing ranks (Round 6 final). Cutoffs shift annually. OBC/SC/ST/EWS data not included — see <a href="https://josaa.nic.in" target="_blank" rel="noopener" class="underline font-medium">josaa.nic.in</a> for reserved categories.
+      </div>
+      <!-- Charts row -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:2rem;">
+        <div class="card p-5">
+          <h3 class="font-bold text-gray-800 mb-4">Band Distribution</h3>
+          <div class="chart-wrap"><canvas id="chart-band"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-gray-800 mb-4">By Institute Type</h3>
+          <div class="chart-wrap"><canvas id="chart-tier"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-bold text-gray-800 mb-4">Admission Probability Spread</h3>
+          <div class="chart-wrap"><canvas id="chart-prob"></canvas></div>
+        </div>
+      </div>
+      <!-- Top 3 recommendations preview -->
+      <div id="r-top3-section" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-gray-900 text-xl">⭐ Top Recommendations</h2>
+          <button onclick="switchTab('B')" class="text-indigo-600 text-sm font-medium" style="text-decoration:underline;">See all →</button>
+        </div>
+        <div id="r-top3-cards"></div>
+      </div>
+    </div>
+
+    <!-- Section A Tab -->
+    <div id="tab-A" class="hidden anim-fade">
+      <div class="flex flex-wrap gap-2 mb-5" id="r-band-filters"></div>
+      <div class="alert-blue alert mb-4" style="font-size:0.75rem;border-radius:10px;">
+        <strong>SECTION A — Eligibility:</strong> These institutes/branches are within your rank range based on 2025 historical data. Sorted by institute prestige, then band. Click any institute to expand its branches. Use the ℹ️ Why? button for a detailed explanation.
+      </div>
+      <p id="r-a-count" class="text-sm text-gray-500 mb-3"></p>
+      <div id="r-institute-list"></div>
+      <button id="r-show-more-a" class="show-more hidden" onclick="showMoreA()"></button>
+    </div>
+
+    <!-- Section B Tab -->
+    <div id="tab-B" class="hidden anim-fade">
+      <div id="r-cross-comparison" class="hidden alert-purple alert mb-5" style="border-radius:10px;font-size:0.875rem;"></div>
+      <div class="alert-emerald alert mb-5" style="border-radius:10px;font-size:0.75rem;">
+        <strong>SECTION B — AI Recommendations:</strong> Personalized picks based on your interest profile, market trends, institute quality, and admission probability. Click "Why?" for full explanation.
+      </div>
+      <div id="r-rec-cards"></div>
+      <button id="r-show-more-b" class="show-more hidden" onclick="showMoreB()"></button>
+      <div id="r-no-recs" class="hidden text-center py-16">
+        <p class="text-gray-500 mb-4">No interest-based recommendations available.</p>
+        <p class="text-sm text-gray-400">Complete the adaptive questionnaire to get personalized recommendations.</p>
+        <button class="btn btn-primary mt-4" onclick="navigate('questionnaire')">Take Questionnaire →</button>
+      </div>
+      <!-- Supernumerary -->
+      <div id="r-supra-section" class="hidden mt-8">
+        <h2 class="font-bold text-gray-900 text-xl mb-3">🎯 Supernumerary Opportunities (Female Students)</h2>
+        <div class="alert-pink alert mb-4" style="font-size:0.75rem;border-radius:10px;">These are EXTRA seats created for female students. You compete in a separate female-only pool, often with higher (more relaxed) closing ranks.</div>
+        <div id="r-supra-cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- XAI Modal -->
+  <div id="xai-modal" class="modal-backdrop hidden anim-fade" onclick="closeXAI(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div id="xai-header" style="padding:1.5rem;border-radius:20px 20px 0 0;border-bottom:4px solid;">
+        <div class="flex justify-between items-start">
+          <div>
+            <h2 id="xai-institute" class="font-bold" style="font-size:1.25rem;"></h2>
+            <p id="xai-program" class="mt-1 font-medium"></p>
+          </div>
+          <button onclick="closeXAI()" style="font-size:1.5rem;color:#64748b;cursor:pointer;padding:0;background:none;border:none;margin-left:1rem;">✕</button>
+        </div>
+        <div id="xai-badges" class="flex flex-wrap gap-2 mt-3"></div>
+      </div>
+      <div id="xai-body" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem;"></div>
+      <div style="padding:0 1.5rem 1.5rem;">
+        <button class="btn btn-primary w-full" onclick="closeXAI()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VIEW: UPLOAD
+═══════════════════════════════════════════════════════════════════ -->
+<div id="view-upload" class="view">
+  <div class="hero-bg py-10 px-4 text-center">
+    <button class="back-link" onclick="navigate('home')" style="display:block;margin:0 auto 1rem;">← Back to Home</button>
+    <h1 class="font-black text-white anim-slide" style="font-size:1.875rem;margin-bottom:0.5rem;">Update Cutoffs Data</h1>
+    <p class="text-white-70 anim-slide delay-1" style="max-width:480px;margin:0 auto;font-size:0.9375rem;">
+      Replace the institute cutoffs dataset used for predictions. This updates the data every student's results are computed from.
+    </p>
+  </div>
+
+  <div class="container-sm" style="padding-top:2rem;padding-bottom:2rem;display:flex;flex-direction:column;gap:1.5rem;">
+    <!-- Format guide -->
+    <div class="card p-5">
+      <h2 class="font-bold text-gray-900 mb-2">📋 File Format</h2>
+      <p class="text-sm text-gray-600 mb-3">We auto-detect your columns. For best results, include:</p>
+      <div class="bg-gray-50" style="border-radius:10px;padding:0.75rem;font-size:0.8125rem;font-family:monospace;color:#334155;overflow-x:auto;">
+        <p class="text-gray-400 mb-1"># Suggested headers:</p>
+        <p>Institute, Academic Program Name, Quota, Seat Type, Gender, Opening Rank, Closing Rank</p>
+        <p class="text-gray-400 mt-2 mb-1"># Example rows:</p>
+        <p>Indian Institute of Technology Bombay, Computer Science and Engineering, AI, OPEN, Gender-Neutral, 68, 95</p>
+        <p>National Institute of Technology Trichy, Electrical Engineering, HS, OBC-NCL, Gender-Neutral, 2200, 4100</p>
+      </div>
+      <p class="hint mt-2">• one row per (institute, program, quota, seat type, gender) combination</p>
+      <button onclick="downloadTemplate()" class="mt-3 text-sm font-medium" style="color:#4f46e5;text-decoration:underline;background:none;border:none;cursor:pointer;">⬇️ Download template CSV</button>
+    </div>
+
+    <!-- Drop zone -->
+    <div id="drop-zone" class="drop-zone" onclick="document.getElementById('file-input').click()"
+      ondragover="event.preventDefault();this.classList.add('drag-over')"
+      ondragleave="this.classList.remove('drag-over')"
+      ondrop="handleDrop(event)">
+      <input id="file-input" type="file" accept=".csv,.xlsx,.xls" class="hidden" onchange="handleFileSelect(event)" />
+      <div id="drop-placeholder">
+        <div style="font-size:3rem;margin-bottom:0.75rem;">📤</div>
+        <p class="font-semibold text-gray-700 text-lg">Drop CSV / XLSX here</p>
+        <p class="text-gray-400 text-sm mt-1">or click to browse</p>
+      </div>
+      <div id="drop-file-info" class="hidden">
+        <p id="drop-file-name" class="font-bold text-gray-900 text-lg"></p>
+        <p id="drop-file-size" class="text-gray-500 text-sm mt-1"></p>
+        <button onclick="removeFile(event)" class="mt-2 text-sm" style="color:#ef4444;background:none;border:none;cursor:pointer;">✕ Remove</button>
+      </div>
+    </div>
+
+    <div id="u-error" class="hidden alert alert-red"></div>
+    <div id="u-confirm" class="hidden alert alert-amber">⚠️ This will replace the live cutoffs dataset used by every prediction. The previous dataset is automatically backed up first.</div>
+
+    <button id="u-upload-btn" class="btn btn-primary w-full" style="font-size:1.125rem;padding:1rem;" onclick="uploadCutoffs()" disabled>
+      🚀 Replace Cutoffs Dataset
+    </button>
+
+    <!-- Result -->
+    <div id="u-result" class="card p-5 hidden anim-slide">
+      <div class="alert-green alert mb-4">
+        <p class="font-bold mb-1">✅ Dataset updated successfully</p>
+        <p id="u-result-rows" class="text-sm"></p>
+        <p id="u-result-backup" class="text-xs mt-1"></p>
+      </div>
+      <div class="alert-indigo alert mb-4" style="font-size:0.75rem;">
+        <p class="font-semibold mb-1">Columns matched:</p>
+        <p id="u-result-mapping" class="font-mono"></p>
+      </div>
+      <div id="u-result-warnings" class="hidden alert-yellow alert mb-4" style="font-size:0.75rem;">
+        <p class="font-semibold mb-1">⚠️ Data quality notes:</p>
+        <ul id="u-result-warnings-list" style="list-style:disc;margin-left:1rem;"></ul>
+      </div>
+      <button class="btn btn-dark w-full text-sm" onclick="navigate('predict')">Go run a prediction with the updated data →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Config ─────────────────────────────────────────────────────────────
+// Relative to whatever origin served this page — works on localhost,
+// a LAN IP, or behind a reverse proxy without code changes.
+const API_BASE = window.location.origin;
+const API = `${API_BASE}/api`;
+
+// ── State ───────────────────────────────────────────────────────────────
+const state = {
+  view: 'home',
+  // questionnaire
+  sessionId: null,
+  currentQuestion: null,
+  clusterScores: {},
+  stage: 0,
+  totalStages: 7,
+  branchLabel: null,
+  qGender: 'Male',
+  qState: '',
+  // predict
+  pGender: 'Male',
+  pState: '',
+  pInterests: [],
+  // results
+  predictions: null,
+  bandFilter: 'ALL',
+  displayedInstitutes: 10,
+  displayedB: 3,
+  // upload
+  uploadFile: null,
+  // charts
+  charts: {},
+  // XAI lookup table (Section A 'Why?' buttons reference rows by index)
+  _xaiRows: []
+};
+
+// ── Indian States ───────────────────────────────────────────────────────
+const INDIAN_STATES = [
+  'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh',
+  'Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir',
+  'Jharkhand','Karnataka','Kerala','Ladakh','Madhya Pradesh','Maharashtra',
+  'Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry',
+  'Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura',
+  'Uttarakhand','Uttar Pradesh','West Bengal','Chandigarh',
+];
+
+// ── Interest Options ────────────────────────────────────────────────────
+const INTEREST_OPTIONS = [
+  { id:'tech_builder',    label:'Software / Tech Building',     emoji:'💻' },
+  { id:'ai_research',     label:'AI / Machine Learning',        emoji:'🤖' },
+  { id:'product_builder', label:'Product / Startup',            emoji:'🚀' },
+  { id:'researcher',      label:'Research / PhD',               emoji:'🔬' },
+  { id:'entrepreneur',    label:'Entrepreneurship',             emoji:'💡' },
+  { id:'leader',          label:'Management / MBA',             emoji:'📊' },
+  { id:'semiconductor',   label:'Hardware / VLSI / Chips',      emoji:'🔧' },
+  { id:'robotics',        label:'Robotics / Automation',        emoji:'🦾' },
+  { id:'energy',          label:'Energy / EV / Clean Tech',     emoji:'⚡' },
+  { id:'biomedical',      label:'Biomedical / Healthcare',      emoji:'🏥' },
+  { id:'core_engineering',label:'Core Engineering',             emoji:'🏗️' },
+  { id:'data',            label:'Data Science / Analytics',     emoji:'📈' },
+];
+
+const BRANCH_LABELS = {
+  tech_builder:    { label:'Tech Builder',       emoji:'💻', color:'#4f46e5' },
+  ai_research:     { label:'AI Researcher',      emoji:'🤖', color:'#7c3aed' },
+  product_builder: { label:'Product Builder',    emoji:'🚀', color:'#2563eb' },
+  researcher:      { label:'Researcher',         emoji:'🔬', color:'#0891b2' },
+  entrepreneur:    { label:'Entrepreneur',       emoji:'💡', color:'#d97706' },
+  leader:          { label:'Leader / Manager',   emoji:'📊', color:'#dc2626' },
+  maker:           { label:'Maker / Hardware',   emoji:'⚙️', color:'#65a30d' },
+  semiconductor:   { label:'Semiconductor/VLSI', emoji:'🔧', color:'#0d9488' },
+  robotics:        { label:'Robotics',           emoji:'🦾', color:'#7c3aed' },
+  energy:          { label:'Energy / EV',        emoji:'⚡', color:'#f59e0b' },
+  biomedical:      { label:'Biomedical',         emoji:'🏥', color:'#ec4899' },
+  core_engineering:{ label:'Core Engineering',   emoji:'🏗️', color:'#92400e' },
+  explorer:        { label:'Explorer',           emoji:'🧭', color:'#6b7280' },
+};
+
+// ── Utilities ───────────────────────────────────────────────────────────
+function tierLabel(tier) {
+  return ({ 0:'Old IIT', 1:'New IIT', 2:'Premier NIT', 3:'NIT', 4:'IIIT / Top GFTI', 5:'GFTI', 6:'Other' })[tier] ?? 'Other';
+}
+
+function probColor(p) {
+  if (p >= 0.85) return '#10b981';
+  if (p >= 0.55) return '#3b82f6';
+  if (p >= 0.2)  return '#f59e0b';
+  return '#f97316';
+}
+
+function bandPillHtml(band) {
+  return `<span class="band-pill pill-${band}">${band}</span>`;
+}
+
+function probBarHtml(p, maxWidth) {
+  const pct = Math.round(p * 100);
+  const w = maxWidth ? `max-width:${maxWidth};` : '';
+  return `<div class="prob-bar" style="${w}"><div class="prob-fill" style="width:${pct}%;background:${probColor(p)};"></div></div>`;
+}
+
+function formatNum(n) { return n != null ? Number(n).toLocaleString() : '—'; }
+
+function getDominantCluster(scores) {
+  const entries = Object.entries(scores);
+  if (!entries.length) return null;
+  return entries.sort((a,b) => b[1]-a[1])[0][0];
+}
+
+// ── Navigation ──────────────────────────────────────────────────────────
+const VALID_VIEWS = ['home', 'questionnaire', 'predict', 'results', 'upload'];
+let _suppressNextHashChange = false; // avoids a redundant re-render when we set the hash ourselves
+
+function navigate(view) {
+  if (!VALID_VIEWS.includes(view)) view = 'home';
+
+  // The results view needs predictions in memory. If we don't have them
+  // (e.g. fresh page load on /#results), try restoring from sessionStorage
+  // before giving up and sending the user home.
+  if (view === 'results' && !state.predictions) {
+    restorePredictions();
+    if (!state.predictions) view = 'home';
+  }
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById(`view-${view}`);
+  if (!el) return;
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+  state.view = view;
+
+  // Keep the URL in sync with the visible view so refreshing or sharing
+  // the link lands back on the same screen.
+  const targetHash = `#${view}`;
+  if (window.location.hash !== targetHash) {
+    _suppressNextHashChange = true;
+    history.pushState({ view }, '', targetHash);
+  }
+
+  if (view === 'questionnaire') initQuestionnaire();
+  if (view === 'predict') initPredict();
+  if (view === 'results') renderResults();
+}
+
+// ── Session persistence (sessionStorage) ───────────────────────────────
+// Keeps the last prediction result available across page refreshes and
+// direct navigations to #results, without needing a server-side session.
+const PREDICTIONS_KEY = 'jee_predictions_v1';
+
+function persistPredictions() {
+  try {
+    if (state.predictions) {
+      sessionStorage.setItem(PREDICTIONS_KEY, JSON.stringify(state.predictions));
+    }
+  } catch (e) {
+    console.warn('Could not persist results to sessionStorage:', e);
+  }
+}
+
+function restorePredictions() {
+  try {
+    const raw = sessionStorage.getItem(PREDICTIONS_KEY);
+    if (raw) state.predictions = JSON.parse(raw);
+  } catch (e) {
+    console.warn('Could not restore results from sessionStorage:', e);
+  }
+}
+
+// Hash-based routing on load
+window.addEventListener('DOMContentLoaded', () => {
+  buildInterestChips();
+  restorePredictions();
+  const hash = window.location.hash.replace('#', '') || 'home';
+  navigate(hash);
+});
+
+window.addEventListener('hashchange', () => {
+  if (_suppressNextHashChange) { _suppressNextHashChange = false; return; }
+  const hash = window.location.hash.replace('#', '') || 'home';
+  navigate(hash);
+});
+
+
+// ── State Dropdown ──────────────────────────────────────────────────────
+function filterStates(prefix) {
+  const input = document.getElementById(`${prefix}-state-input`);
+  const dropdown = document.getElementById(`${prefix}-state-dropdown`);
+  const query = input.value.toLowerCase();
+  document.getElementById(`${prefix}-state-val`).value = '';
+  const matches = INDIAN_STATES.filter(s => s.toLowerCase().includes(query));
+  dropdown.innerHTML = matches.map(s =>
+    `<button class="dropdown-item" onmousedown="selectState('${prefix}','${s}')">${s}</button>`
+  ).join('');
+  dropdown.classList.toggle('hidden', matches.length === 0);
+}
+
+function openDropdown(prefix) {
+  const input = document.getElementById(`${prefix}-state-input`);
+  const dropdown = document.getElementById(`${prefix}-state-dropdown`);
+  const query = input.value.toLowerCase();
+  const matches = INDIAN_STATES.filter(s => !query || s.toLowerCase().includes(query));
+  dropdown.innerHTML = matches.map(s =>
+    `<button class="dropdown-item" onmousedown="selectState('${prefix}','${s}')">${s}</button>`
+  ).join('');
+  dropdown.classList.toggle('hidden', matches.length === 0);
+}
+
+function closeDropdown(prefix) {
+  document.getElementById(`${prefix}-state-dropdown`).classList.add('hidden');
+}
+
+function selectState(prefix, state_val) {
+  document.getElementById(`${prefix}-state-input`).value = state_val;
+  document.getElementById(`${prefix}-state-val`).value = state_val;
+  document.getElementById(`${prefix}-state-dropdown`).classList.add('hidden');
+  if (prefix === 'p') state.pState = state_val;
+  if (prefix === 'q') state.qState = state_val;
+}
+
+// ── Gender Toggle ───────────────────────────────────────────────────────
+function setGender(gender, prefix) {
+  if (prefix === 'p') state.pGender = gender;
+  if (prefix === 'q') state.qGender = gender;
+  ['Male','Female'].forEach(g => {
+    const btn = document.getElementById(`${prefix}-gender-${g.toLowerCase()}`);
+    if (btn) btn.classList.toggle('selected', g === gender);
+  });
+  // Show female note in questionnaire rank form
+  if (prefix === 'q') {
+    const note = document.getElementById('q-female-note');
+    if (note) note.classList.toggle('hidden', gender !== 'Female');
+  }
+}
+
+// ── Interest Chips (Predict page) ───────────────────────────────────────
+function buildInterestChips() {
+  const grid = document.getElementById('p-interests-grid');
+  if (!grid) return;
+  grid.innerHTML = INTEREST_OPTIONS.map(opt =>
+    `<button class="interest-chip" id="chip-${opt.id}" onclick="toggleInterest('${opt.id}')">
+      <span class="emoji">${opt.emoji}</span>
+      <span style="font-size:0.75rem;line-height:1.3;">${opt.label}</span>
+    </button>`
+  ).join('');
+}
+
+function toggleInterest(id) {
+  const idx = state.pInterests.indexOf(id);
+  if (idx === -1) state.pInterests.push(id);
+  else state.pInterests.splice(idx, 1);
+  document.getElementById(`chip-${id}`).classList.toggle('selected', state.pInterests.includes(id));
+  const count = document.getElementById('p-interest-count');
+  count.textContent = state.pInterests.length > 0
+    ? `${state.pInterests.length} interest${state.pInterests.length > 1 ? 's' : ''} selected`
+    : '';
+}
+
+// ── API Helpers ─────────────────────────────────────────────────────────
+async function apiFetch(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw Object.assign(new Error(body.detail || `HTTP ${res.status}`), { body });
+  }
+  return res.json();
+}
+
+// ── QUESTIONNAIRE ───────────────────────────────────────────────────────
+async function initQuestionnaire() {
+  // Show loading
+  document.getElementById('q-loading').classList.remove('hidden');
+  document.getElementById('q-processing').classList.add('hidden');
+  document.getElementById('q-main').classList.add('hidden');
+  state.sessionId = null;
+  state.clusterScores = {};
+  state.branchLabel = null;
+  state.stage = 0;
+  state.totalStages = 7;
+
+  try {
+    const data = await apiFetch(`${API}/questionnaire/start`, { method:'POST', body:'{}' });
+    state.sessionId = data.session_id;
+    state.stage = data.stage ?? 1;
+    state.totalStages = data.total_stages ?? 7;
+    renderQuestion(data);
+    document.getElementById('q-loading').classList.add('hidden');
+    document.getElementById('q-main').classList.remove('hidden');
+    showQuestionPhase();
+  } catch(e) {
+    document.getElementById('q-loading').innerHTML = `<div class="text-white text-center p-8"><p class="text-2xl mb-3">⚠️</p><p>Failed to start questionnaire: ${e.message}</p><button class="btn btn-ghost mt-4" onclick="navigate('home')">← Go Home</button></div>`;
+  }
+}
+
+function showQuestionPhase() {
+  document.getElementById('q-question-phase').classList.remove('hidden');
+  document.getElementById('q-rank-phase').classList.add('hidden');
+}
+
+function showRankPhase() {
+  document.getElementById('q-question-phase').classList.add('hidden');
+  document.getElementById('q-rank-phase').classList.remove('hidden');
+  renderRankForm();
+}
+
+function renderQuestion(q) {
+  const pct = state.totalStages > 0 ? Math.round((state.stage / state.totalStages) * 100) : 0;
+  document.getElementById('q-progress-fill').style.width = `${pct}%`;
+  document.getElementById('q-progress-label').textContent = `Question ${state.stage} of ~${state.totalStages}`;
+  document.getElementById('q-progress-pct').textContent = `${pct}% done`;
+  document.getElementById('q-stage-display').textContent = `${state.stage}/${state.totalStages}`;
+
+  document.getElementById('q-question-text').textContent = q.text || '';
+  const help = document.getElementById('q-question-help');
+  help.textContent = q.help || '';
+  help.classList.toggle('hidden', !q.help);
+
+  const brLabel = state.branchLabel || q.branch_label;
+  const brTrack = document.getElementById('q-branch-track');
+  if (brLabel) {
+    document.getElementById('q-branch-label').textContent = brLabel;
+    brTrack.classList.remove('hidden');
+  } else {
+    brTrack.classList.add('hidden');
+  }
+
+  const optsCont = document.getElementById('q-options');
+  optsCont.innerHTML = (q.options || []).map((opt, i) =>
+    `<button class="option-card" id="qopt-${i}" onclick="answerQuestion('${opt.id}')" style="animation-delay:${i*0.05}s;">
+      <div class="flex items-start gap-3">
+        ${opt.emoji ? `<span style="font-size:1.25rem;margin-top:2px;flex-shrink:0;">${opt.emoji}</span>` : ''}
+        <div>
+          <p class="font-bold text-gray-900 text-base">${opt.label}</p>
+          ${opt.description ? `<p class="text-gray-500 text-sm mt-1 leading-relaxed">${opt.description}</p>` : ''}
+        </div>
+      </div>
+    </button>`
+  ).join('');
+
+  updateClusterPreview();
+}
+
+function updateClusterPreview() {
+  const scores = state.clusterScores;
+  const preview = document.getElementById('q-cluster-preview');
+  const chips = document.getElementById('q-cluster-chips');
+  if (!Object.keys(scores).length) { preview.classList.add('hidden'); return; }
+  preview.classList.remove('hidden');
+  chips.innerHTML = Object.entries(scores)
+    .sort((a,b) => b[1]-a[1]).slice(0,4)
+    .map(([c,s]) => {
+      const info = BRANCH_LABELS[c];
+      return `<span style="background:rgba(255,255,255,.15);color:white;font-size:0.75rem;padding:2px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;">
+        ${info?.emoji ?? '•'} ${info?.label ?? c} (${Math.round(s*100)}%)
+      </span>`;
+    }).join('');
+}
+
+async function answerQuestion(answerId) {
+  // Disable all option buttons
+  document.querySelectorAll('.option-card').forEach(b => b.disabled = true);
+  try {
+    const resp = await apiFetch(`${API}/questionnaire/answer`, {
+      method: 'POST',
+      body: JSON.stringify({ session_id: state.sessionId, answer_id: answerId }),
+    });
+    state.clusterScores = resp.cluster_scores ?? {};
+    state.stage = resp.stage ?? state.stage + 1;
+    if (resp.total_stages) state.totalStages = resp.total_stages;
+    if (resp.branch_label) state.branchLabel = resp.branch_label;
+
+    if (resp.is_complete) {
+      showRankPhase();
+    } else {
+      renderQuestion(resp);
+    }
+  } catch(e) {
+    alert('Error: ' + e.message);
+    document.querySelectorAll('.option-card').forEach(b => b.disabled = false);
+  }
+}
+
+function renderRankForm() {
+  // Dominant cluster banner
+  const dominant = getDominantCluster(state.clusterScores);
+  const domInfo = dominant ? BRANCH_LABELS[dominant] : null;
+  const summary = document.getElementById('q-rank-interest-summary');
+  if (domInfo) {
+    summary.innerHTML = `<div style="background:linear-gradient(135deg,${domInfo.color}cc,${domInfo.color});border-radius:12px;padding:1rem;text-align:center;color:white;margin-bottom:1.5rem;">
+      <p style="font-size:1.5rem;margin-bottom:0.25rem;">${domInfo.emoji}</p>
+      <p class="font-bold text-lg">Your Profile: ${domInfo.label}</p>
+      <p style="font-size:0.875rem;opacity:.85;margin-top:0.25rem;">Great! Now tell us your ranks to get tailored results.</p>
+    </div>`;
+  } else { summary.innerHTML = ''; }
+
+  // Cluster scores
+  const clusterDiv = document.getElementById('q-rank-cluster-scores');
+  const barsDiv = document.getElementById('q-rank-cluster-bars');
+  if (Object.keys(state.clusterScores).length) {
+    clusterDiv.classList.remove('hidden');
+    barsDiv.innerHTML = Object.entries(state.clusterScores)
+      .sort((a,b) => b[1]-a[1]).slice(0,5)
+      .map(([c,s]) => {
+        const info = BRANCH_LABELS[c];
+        return `<div class="cluster-row">
+          <span class="cluster-emoji">${info?.emoji ?? '•'}</span>
+          <span class="cluster-label">${info?.label ?? c}</span>
+          <div class="flex-1">${probBarHtml(s)}</div>
+          <span class="cluster-pct">${Math.round(s*100)}%</span>
+        </div>`;
+      }).join('');
+  } else {
+    clusterDiv.classList.add('hidden');
+  }
+
+  // Rank form fields
+  const form = document.getElementById('q-rank-form');
+  form.innerHTML = `
+    <div class="form-group">
+      <label class="label">JEE Mains Rank <span style="color:#ef4444;">*</span></label>
+      <input id="q-mains-rank" type="number" class="input" placeholder="e.g. 5000" required />
+      <p class="hint">Used for NIT, IIIT, and GFTI filtering</p>
+    </div>
+    <div class="form-group">
+      <label class="label">JEE Advanced Rank <span style="font-weight:400;color:#94a3b8;font-size:0.75rem;">(optional — needed for IITs)</span></label>
+      <input id="q-adv-rank" type="number" class="input" placeholder="e.g. 1200 (leave blank to skip IITs)" />
+    </div>
+    <div class="form-group">
+      <label class="label">Gender <span style="color:#ef4444;">*</span></label>
+      <div class="flex gap-3">
+        <button id="q-gender-male" class="gender-btn selected" onclick="setGender('Male','q')">👨 Male</button>
+        <button id="q-gender-female" class="gender-btn" onclick="setGender('Female','q')">👩 Female</button>
+      </div>
+      <p id="q-female-note" class="hidden mt-2 alert-pink alert text-xs" style="border-radius:8px;padding:0.5rem 0.75rem;">✨ Female students get access to supernumerary seats — extra seats in IITs/NITs!</p>
+    </div>
+    <div class="form-group relative">
+      <label class="label">Home State <span style="color:#ef4444;">*</span> <span style="font-weight:400;color:#94a3b8;font-size:0.75rem;">(state where you gave Class 12 board)</span></label>
+      <input id="q-state-input" type="text" class="input" placeholder="Type to search state…" autocomplete="off"
+        oninput="filterStates('q')" onfocus="openDropdown('q')" onblur="setTimeout(()=>closeDropdown('q'),200)" />
+      <div id="q-state-dropdown" class="dropdown hidden"></div>
+      <input id="q-state-val" type="hidden" />
+    </div>`;
+  state.qGender = 'Male';
+}
+
+async function submitQuestionnaire() {
+  const mainsRank = document.getElementById('q-mains-rank')?.value;
+  const advRank = document.getElementById('q-adv-rank')?.value;
+  const stateVal = document.getElementById('q-state-val')?.value;
+  if (!mainsRank || !stateVal) { alert('Please fill in JEE Mains rank and Home State.'); return; }
+
+  document.getElementById('q-main').classList.add('hidden');
+  document.getElementById('q-processing').classList.remove('hidden');
+
+  try {
+    const resp = await apiFetch(`${API}/questionnaire/submit`, {
+      method: 'POST',
+      body: JSON.stringify({
+        session_id: state.sessionId,
+        jee_mains_rank: parseInt(mainsRank),
+        jee_adv_rank: advRank ? parseInt(advRank) : null,
+        gender: state.qGender,
+        home_state: stateVal,
+        limit: 200,
+      }),
+    });
+    state.predictions = resp;
+    persistPredictions();
+    navigate('results');
+  } catch(e) {
+    document.getElementById('q-processing').classList.add('hidden');
+    document.getElementById('q-main').classList.remove('hidden');
+    showRankPhase();
+    alert('Error: ' + (e.body?.detail || e.message));
+  }
+}
+
+// ── PREDICT ─────────────────────────────────────────────────────────────
+function initPredict() {
+  state.pGender = 'Male';
+  state.pInterests = [];
+  state.pState = '';
+  document.getElementById('p-mains-rank').value = '';
+  document.getElementById('p-adv-rank').value = '';
+  document.getElementById('p-state-input').value = '';
+  document.getElementById('p-state-val').value = '';
+  document.getElementById('p-interest-count').textContent = '';
+  document.getElementById('p-error').classList.add('hidden');
+  document.getElementById('p-gender-male').classList.add('selected');
+  document.getElementById('p-gender-female').classList.remove('selected');
+  document.querySelectorAll('.interest-chip').forEach(c => c.classList.remove('selected'));
+}
+
+async function submitPredict() {
+  const mainsRank = document.getElementById('p-mains-rank').value;
+  const advRank = document.getElementById('p-adv-rank').value;
+  const stateVal = document.getElementById('p-state-val').value;
+  const errEl = document.getElementById('p-error');
+
+  if (!mainsRank || !stateVal) {
+    errEl.textContent = 'Please fill in JEE Mains rank and Home State.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+
+  const btn = document.getElementById('p-submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Processing…';
+
+  try {
+    const resp = await apiFetch(`${API_BASE}/predict`, {
+      method: 'POST',
+      body: JSON.stringify({
+        jee_mains_rank: parseInt(mainsRank),
+        jee_adv_rank: advRank ? parseInt(advRank) : null,
+        gender: state.pGender,
+        home_state: stateVal,
+        interests: state.pInterests.length > 0 ? state.pInterests : [],
+        limit: 200,
+      }),
+    });
+    state.predictions = resp;
+    persistPredictions();
+    navigate('results');
+  } catch(e) {
+    errEl.textContent = 'Error: ' + (e.body?.detail || e.message);
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Get Recommendations';
+  }
+}
+
+// ── RESULTS ─────────────────────────────────────────────────────────────
+function renderResults() {
+  const p = state.predictions;
+  if (!p) return;
+  switchTab('overview');
+  const secA = p.section_a ?? [];
+  const secB = p.section_b ?? [];
+  const summary = p.input_summary ?? {};
+  const meta = p.meta ?? {};
+  const expl = p.explanations ?? {};
+
+  // Header summary
+  const adv = summary.jee_adv_rank ? ` • Adv ${formatNum(summary.jee_adv_rank)}` : '';
+  document.getElementById('r-summary-text').textContent =
+    `Rank ${formatNum(summary.jee_mains_rank)}${adv} • ${summary.gender} • ${summary.home_state}`;
+
+  // Stat pills
+  const iitCnt = secA.filter(r => r.institute_tier <= 1).length;
+  const nitCnt = secA.filter(r => r.institute_tier === 2 || r.institute_tier === 3).length;
+  const iiitCnt = secA.filter(r => r.institute_tier === 4).length;
+  const intMatches = secB.filter(s => s.type === 'interest_match');
+  const pills = document.getElementById('r-stat-pills');
+  pills.innerHTML = [
+    `<span class="stat-pill">🎯 ${meta.total_eligible_rows ?? secA.length} Eligible Options</span>`,
+    `<span class="stat-pill">🏛️ ${iitCnt} IIT Options</span>`,
+    `<span class="stat-pill">🎓 ${nitCnt} NIT Options</span>`,
+    `<span class="stat-pill">💡 ${iiitCnt} IIIT Options</span>`,
+    intMatches.length > 0 ? `<span class="stat-pill">⭐ ${intMatches.length} Recommended</span>` : '',
+  ].join('');
+
+  // Warnings
+  const warns = document.getElementById('r-warnings');
+  if (p.warnings?.length) {
+    warns.innerHTML = `<div style="margin-top:1rem;background:rgba(234,179,8,.2);border:1px solid rgba(234,179,8,.4);border-radius:8px;padding:0.75rem 1rem;">
+      ${p.warnings.map(w => `<p style="font-size:0.875rem;color:#fef08a;">⚠️ ${w}</p>`).join('')}
+    </div>`;
+  } else warns.innerHTML = '';
+
+  // Update tab labels
+  document.getElementById('tab-btn-A').textContent = `🏛️ Eligibility (${secA.length})`;
+  document.getElementById('tab-btn-B').textContent = `⭐ Recommendations (${intMatches.length})`;
+
+  // AI Guidance
+  const guidance = document.getElementById('r-ai-guidance');
+  if (expl.overall_guidance) {
+    guidance.innerHTML = `<h2 class="font-bold mb-2" style="color:#3730a3;">🤖 AI Overall Guidance</h2><p style="font-size:0.875rem;line-height:1.625;color:#3730a3;">${expl.overall_guidance}</p>`;
+    guidance.classList.remove('hidden');
+  } else guidance.classList.add('hidden');
+
+  // Cross comparison
+  const crossComp = document.getElementById('r-cross-comparison');
+  if (expl.cross_comparison) {
+    crossComp.innerHTML = `<strong>🔍 Cross-Comparison:</strong> ${expl.cross_comparison}`;
+    crossComp.classList.remove('hidden');
+  } else crossComp.classList.add('hidden');
+
+  // Band filters
+  renderBandFilters(secA);
+
+  // Charts
+  state.displayedInstitutes = 10;
+  state.displayedB = 3;
+  state.bandFilter = 'ALL';
+
+  setTimeout(() => {
+    renderCharts(secA);
+    renderSectionA(secA);
+    renderSectionB(secB, expl);
+    renderTop3(intMatches.slice(0,3), expl);
+  }, 100);
+}
+
+function switchTab(tab) {
+  ['overview','A','B'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === tab);
+  });
+}
+
+// ── Charts ───────────────────────────────────────────────────────────────
+function destroyChart(key) {
+  if (state.charts[key]) { state.charts[key].destroy(); delete state.charts[key]; }
+}
+
+function renderCharts(secA) {
+  // Band distribution bar
+  const bandCounts = {};
+  for (const r of secA) {
+    if (!r.band.startsWith('SUPPRESSED')) bandCounts[r.band] = (bandCounts[r.band] ?? 0) + 1;
+  }
+  const BAND_COLORS = { DREAM:'#10b981', SAFE:'#3b82f6', MODERATE:'#f59e0b', REACH:'#f97316', OUT:'#ef4444' };
+  destroyChart('band');
+  const bandCtx = document.getElementById('chart-band')?.getContext('2d');
+  if (bandCtx) {
+    const labels = Object.keys(bandCounts);
+    state.charts.band = new Chart(bandCtx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{ data: Object.values(bandCounts), backgroundColor: labels.map(l => BAND_COLORS[l] ?? '#94a3b8'), borderRadius: 6 }]
+      },
+      options: { plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{grid:{color:'#f0f0f0'},beginAtZero:true} }, responsive:true, maintainAspectRatio:false }
+    });
+  }
+
+  // Tier pie
+  const tierCounts = {};
+  for (const r of secA) {
+    const lbl = tierLabel(r.institute_tier);
+    tierCounts[lbl] = (tierCounts[lbl] ?? 0) + 1;
+  }
+  destroyChart('tier');
+  const tierCtx = document.getElementById('chart-tier')?.getContext('2d');
+  const PIE_COLORS = ['#4f46e5','#10b981','#f59e0b','#3b82f6','#f97316','#8b5cf6','#ec4899'];
+  if (tierCtx) {
+    state.charts.tier = new Chart(tierCtx, {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(tierCounts),
+        datasets: [{ data: Object.values(tierCounts), backgroundColor: PIE_COLORS }]
+      },
+      options: { plugins:{ legend:{ position:'right', labels:{ font:{ size:10 }, boxWidth:12 } } }, responsive:true, maintainAspectRatio:false }
+    });
+  }
+
+  // Probability area/line
+  const probData = [...secA]
+    .sort((a,b) => a.admission_probability - b.admission_probability)
+    .slice(0,30)
+    .map((r,i) => ({ x: i+1, y: Math.round(r.admission_probability*100) }));
+  destroyChart('prob');
+  const probCtx = document.getElementById('chart-prob')?.getContext('2d');
+  if (probCtx) {
+    state.charts.prob = new Chart(probCtx, {
+      type: 'line',
+      data: {
+        labels: probData.map(d => d.x),
+        datasets: [{
+          data: probData.map(d => d.y),
+          fill: true,
+          backgroundColor: 'rgba(99,102,241,0.15)',
+          borderColor: '#6366f1',
+          borderWidth: 2,
+          pointRadius: 2,
+          tension: 0.4,
+        }]
+      },
+      options: {
+        plugins:{ legend:{display:false} },
+        scales:{ x:{ grid:{display:false}, title:{display:true,text:'Options (sorted)',font:{size:10}} }, y:{ min:0, max:100, ticks:{ callback: v => `${v}%` }, grid:{color:'#f0f0f0'} } },
+        responsive:true, maintainAspectRatio:false
+      }
+    });
+  }
+}
+
+// ── Band Filters ─────────────────────────────────────────────────────────
+function renderBandFilters(secA) {
+  const BANDS = ['ALL','DREAM','SAFE','MODERATE','REACH'];
+  const cnt = {};
+  for (const r of secA) cnt[r.band] = (cnt[r.band] ?? 0) + 1;
+  document.getElementById('r-band-filters').innerHTML = BANDS.map(b =>
+    `<button class="band-filter ${b === 'ALL' ? 'active' : ''}" id="bf-${b}" onclick="setBandFilter('${b}')">
+      ${b === 'ALL' ? `All (${secA.length})` : `${b} (${cnt[b] ?? 0})`}
+    </button>`
+  ).join('');
+}
+
+function setBandFilter(band) {
+  state.bandFilter = band;
+  state.displayedInstitutes = 10;
+  document.querySelectorAll('.band-filter').forEach(b => b.classList.remove('active'));
+  document.getElementById(`bf-${band}`)?.classList.add('active');
+  renderSectionA(state.predictions?.section_a ?? []);
+}
+
+// ── Section A ────────────────────────────────────────────────────────────
+function groupByInstitute(rows) {
+  const map = new Map();
+  for (const r of rows) {
+    if (!map.has(r.institute)) map.set(r.institute, { rows:[], tier:r.institute_tier, state:r.institute_state });
+    map.get(r.institute).rows.push(r);
+  }
+  return Array.from(map.entries());
+}
+
+function renderSectionA(secA) {
+  const filtered = state.bandFilter === 'ALL' ? secA : secA.filter(r => r.band === state.bandFilter);
+  const groups = groupByInstitute(filtered);
+  const visible = groups.slice(0, state.displayedInstitutes);
+  const cnt = document.getElementById('r-a-count');
+  cnt.textContent = `Showing ${visible.length} of ${groups.length} institutes (${filtered.length} total rows)`;
+
+  // Flat lookup table for the XAI modal so we never have to serialize row
+  // data into an HTML attribute (which broke whenever a field contained a
+  // quote character) — buttons just reference an index into this array.
+  state._xaiRows = [];
+
+  document.getElementById('r-institute-list').innerHTML = visible.map(([name, {rows, tier, state: instState}], i) => {
+    const bestBand = rows.reduce((best, r) => {
+      const order = ['DREAM','SAFE','MODERATE','REACH'];
+      const bi = order.indexOf(best), ri = order.indexOf(r.band);
+      return ri !== -1 && (bi === -1 || ri < bi) ? r.band : best;
+    }, '');
+    return `<div class="institute-group">
+      <button class="institute-header" onclick="toggleInstitute('inst-${i}')">
+        <div class="flex items-center gap-3 text-left flex-1">
+          <div>
+            <h3 class="font-bold text-gray-900" style="font-size:0.9375rem;line-height:1.3;">${name}</h3>
+            <div class="flex flex-wrap gap-1 mt-1">
+              <span class="badge badge-indigo">${tierLabel(tier)}</span>
+              ${instState ? `<span class="badge badge-green">${instState}</span>` : ''}
+              <span class="badge badge-gray">${rows.length} option${rows.length > 1 ? 's' : ''}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          ${bestBand ? bandPillHtml(bestBand) : ''}
+          <span id="inst-${i}-arrow" style="color:#94a3b8;font-size:0.875rem;">${i < 3 ? '▲' : '▼'}</span>
+        </div>
+      </button>
+      <div id="inst-${i}" class="${i < 3 ? '' : 'hidden'}" style="border-top:1px solid #f1f5f9;">
+        ${rows.map(row => {
+          const xaiIdx = state._xaiRows.push(row) - 1;
+          return `
+          <div class="flex items-center justify-between px-5 py-3 band-row-${row.band}">
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm text-gray-800 truncate">${row.program}</p>
+              <div class="flex items-center gap-3 mt-1">
+                <span class="text-xs text-gray-500">Closing: <strong>${formatNum(row.closing_rank)}</strong></span>
+                <span class="text-xs text-gray-500">Quota: <strong>${row.quota}</strong></span>
+                ${row.is_supernumerary ? '<span class="badge badge-pink">Supernumerary</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-2">
+                <div style="flex:1;max-width:8rem;">${probBarHtml(row.admission_probability)}</div>
+                <span style="font-size:0.75rem;font-weight:700;color:${probColor(row.admission_probability)};">${Math.round(row.admission_probability*100)}%</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 ml-3">
+              ${bandPillHtml(row.band)}
+              <button onclick="openXAIByIndex(${xaiIdx})" class="text-xs font-medium" style="color:#4f46e5;text-decoration:underline;background:none;border:none;cursor:pointer;">ℹ️ Why?</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  const showMore = document.getElementById('r-show-more-a');
+  if (groups.length > state.displayedInstitutes) {
+    showMore.classList.remove('hidden');
+    showMore.textContent = `Show More Institutes (${groups.length - state.displayedInstitutes} remaining) ▼`;
+  } else {
+    showMore.classList.add('hidden');
+  }
+}
+
+function toggleInstitute(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(`${id}-arrow`);
+  if (!el) return;
+  el.classList.toggle('hidden');
+  if (arrow) arrow.textContent = el.classList.contains('hidden') ? '▼' : '▲';
+}
+
+function showMoreA() {
+  state.displayedInstitutes += 10;
+  renderSectionA(state.predictions?.section_a ?? []);
+}
+
+// ── Section B ────────────────────────────────────────────────────────────
+function renderSectionB(secB, expl) {
+  const intMatches = secB.filter(s => s.type === 'interest_match');
+  const supra = secB.filter(s => s.type === 'supernumerary');
+  const recs = expl.recommendation_explanations ?? {};
+
+  if (intMatches.length === 0) {
+    document.getElementById('r-no-recs').classList.remove('hidden');
+    document.getElementById('r-rec-cards').innerHTML = '';
+    document.getElementById('r-show-more-b').classList.add('hidden');
+  } else {
+    document.getElementById('r-no-recs').classList.add('hidden');
+    renderRecCards(intMatches, recs);
+  }
+
+  // Supernumerary
+  const supraSection = document.getElementById('r-supra-section');
+  if (supra.length > 0) {
+    supraSection.classList.remove('hidden');
+    document.getElementById('r-supra-cards').innerHTML = supra.map(item => `
+      <div class="supra-card">
+        <h3 class="font-bold text-gray-900">${item.institute}</h3>
+        <p class="text-gray-600 text-sm">${item.program} (${item.quota})</p>
+        <div class="grid-3 mt-3" style="gap:0.75rem;">
+          <div class="text-center bg-gray-50" style="border-radius:8px;padding:0.5rem;">
+            <p class="text-xs text-gray-500">GN Closing</p>
+            <p class="font-bold text-sm">${formatNum(item.gender_neutral_closing)}</p>
+          </div>
+          <div class="text-center bg-pink-50" style="border-radius:8px;padding:0.5rem;">
+            <p class="text-xs text-pink-600">Female Closing</p>
+            <p class="font-bold text-sm text-pink-700">${formatNum(item.female_only_closing)}</p>
+          </div>
+          <div class="text-center ${item.is_better ? 'bg-green-50' : 'bg-gray-50'}" style="border-radius:8px;padding:0.5rem;">
+            <p class="text-xs text-gray-500">Advantage</p>
+            <p class="font-bold text-sm ${item.rank_advantage > 0 ? 'text-green-600' : 'text-red-500'}">${item.rank_advantage > 0 ? '+' : ''}${formatNum(item.rank_advantage)}</p>
+          </div>
+        </div>
+        <p class="text-xs font-medium mt-2 ${item.is_better ? 'text-green-700' : 'text-gray-500'}">➤ ${item.recommendation ?? ''}</p>
+      </div>`).join('');
+  } else supraSection.classList.add('hidden');
+}
+
+function renderRecCards(items, recs, container = 'r-rec-cards', maxCount = null) {
+  const cnt = maxCount !== null ? maxCount : state.displayedB;
+  const visible = items.slice(0, cnt);
+  const medals = ['🥇','🥈','🥉'];
+
+  document.getElementById(container).innerHTML = visible.map((item, i) => {
+    const medal = medals[i] ?? '🏅';
+    const prob = item.admission_probability ?? 0;
+    const explanation = recs[String(item.rank ?? (i+1))] ?? item.explanation ?? '';
+    return `<div class="rec-card" id="${container}-reccard-${i}">
+      <div style="padding:1.25rem;">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span style="font-size:2rem;">${medal}</span>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">${item.institute}</h3>
+              <p class="text-gray-600 text-sm mt-1">${item.program}</p>
+              <div class="flex flex-wrap gap-1 mt-2">
+                ${item.institute_tier !== undefined ? `<span class="badge badge-indigo">${tierLabel(item.institute_tier)}</span>` : ''}
+                ${item.quota ? `<span class="badge badge-gray">${item.quota} quota</span>` : ''}
+              </div>
+            </div>
+          </div>
+          ${item.composite_score !== undefined ? `<div class="text-center flex-shrink-0">
+            <p style="font-size:1.5rem;font-weight:900;color:#4f46e5;">${Math.round(item.composite_score*100)}</p>
+            <p class="text-xs text-gray-500">Fit Score</p>
+          </div>` : ''}
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-gray-600">Admission Probability</span>
+            <span style="font-weight:700;color:${probColor(prob)};">${Math.round(prob*100)}%</span>
+          </div>
+          ${probBarHtml(prob)}
+        </div>
+        ${item.interest_score !== undefined ? `<div class="score-rows bg-gray-50" style="border-radius:8px;padding:0.6rem 0.75rem;margin-top:0.75rem;">
+          ${[['Interest',item.interest_score,'#6366f1'],['Trend',item.trend_score??0,'#10b981'],['Quality',item.quality_score??0,'#f59e0b']].map(([l,v,c]) =>
+            `<div class="score-row">
+              <span class="score-label">${l}</span>
+              <span class="score-dots"></span>
+              <span class="score-value" style="color:${c};">${Math.round(v*100)}%</span>
+            </div>`).join('')}
+        </div>` : ''}
+      </div>
+      <div style="padding:0 1.25rem 0.75rem;">
+        <button onclick="toggleXAIPanel('${container}-xai-${i}','${container}-xai-toggle-${i}')" class="text-sm font-medium flex items-center gap-1" style="color:#4f46e5;text-decoration:none;background:none;border:none;cursor:pointer;" id="${container}-xai-toggle-${i}">
+          ▼ Why is this recommended? (XAI)
+        </button>
+      </div>
+      <div class="xai-panel" id="${container}-xai-${i}">
+        <div style="padding:1.25rem;border-top:1px solid #f1f5f9;background:linear-gradient(to bottom,#eef2ff,white);">
+          ${explanation ? `<div class="card mb-3" style="padding:1rem;border:1px solid #c7d2fe;">
+            <h4 class="font-bold mb-2" style="color:#3730a3;">🤖 AI Analysis</h4>
+            <p class="text-sm text-gray-700 leading-relaxed">${explanation}</p>
+          </div>` : ''}
+          ${item.interest_score !== undefined ? `<div class="card mb-3" style="padding:1rem;">
+            <h4 class="font-bold text-gray-800 mb-3">📊 Score Breakdown</h4>
+            ${[['Interest Alignment',item.interest_score,'#6366f1'],['Admission Probability',prob,probColor(prob)],['Market Trend Score',item.trend_score??0,'#10b981'],['Institute Quality',item.quality_score??0,'#f59e0b']].map(([l,v,c]) =>
+              `<div style="margin-bottom:0.625rem;">
+                <div class="flex justify-between text-xs mb-1"><span class="text-gray-600">${l}</span><span style="font-weight:700;color:${c};">${Math.round(v*100)}%</span></div>
+                ${probBarHtml(v)}
+              </div>`).join('')}
+          </div>` : ''}
+          ${item.composite_score !== undefined ? `<div class="alert-indigo alert mb-3" style="font-size:0.75rem;border-radius:8px;"><strong>How fit score works:</strong> Interest alignment (35%) + Admission probability (25%) + Trend score (20%) + Quality (15%) + Geography (5%).</div>` : ''}
+          <div class="alert-emerald alert mb-3" style="border-radius:8px;">
+            <h4 class="font-bold mb-1" style="font-size:0.875rem;">🚀 Why this program?</h4>
+            <p style="font-size:0.8125rem;">Based on your interest profile, this program's curriculum and placement network aligns well with your stated goals.</p>
+          </div>
+          <div class="alert-yellow alert" style="font-size:0.75rem;border-radius:8px;">⚠️ Placement and trend data is from 2025 NIRF reports and static trend signals. Always verify at nirfindia.org and josaa.nic.in.</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (container === 'r-rec-cards') {
+    const showMore = document.getElementById('r-show-more-b');
+    if (items.length > state.displayedB) {
+      showMore.classList.remove('hidden');
+      showMore.textContent = `Show More Recommendations (${items.length - state.displayedB} more) ▼`;
+    } else {
+      showMore.classList.add('hidden');
+    }
+  }
+}
+
+function toggleXAIPanel(panelId, toggleId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.classList.toggle('open');
+  const toggle = toggleId ? document.getElementById(toggleId) : null;
+  if (toggle) toggle.textContent = panel.classList.contains('open') ? '▲ Hide explanation' : '▼ Why is this recommended? (XAI)';
+}
+
+function showMoreB() {
+  state.displayedB += 3;
+  const secB = state.predictions?.section_b ?? [];
+  const intMatches = secB.filter(s => s.type === 'interest_match');
+  const expl = state.predictions?.explanations ?? {};
+  renderRecCards(intMatches, expl.recommendation_explanations ?? {});
+}
+
+function renderTop3(items, expl) {
+  const section = document.getElementById('r-top3-section');
+  if (!items.length) { section.classList.add('hidden'); return; }
+  section.classList.remove('hidden');
+  renderRecCards(items, expl.recommendation_explanations ?? {}, 'r-top3-cards', items.length);
+}
+
+// ── XAI Modal (Section A) ────────────────────────────────────────────────
+const BAND_XAI = {
+  DREAM: { label:'Dream (Very Safe)', color:'#065f46', description:'Your rank is significantly better than the worst rank admitted historically. Admission probability is above 85%.', strategy:'This is a strong safety option. Include near the end of your JoSAA choice list to ensure a seat.' },
+  SAFE:  { label:'Safe', color:'#1e40af', description:'Your rank falls comfortably within the admissible range. Admission probability is 55–85%.', strategy:'Good middle-ground choices. Fill in the middle of your JoSAA list after your REACH options.' },
+  MODERATE:{ label:'Moderate', color:'#92400e', description:'You could get this, but competition will be significant. Admission probability is 20–55%.', strategy:'Worth filling. Cutoffs vary year to year, and 2025 data may not perfectly predict 2026.' },
+  REACH: { label:'Reach', color:'#9a3412', description:'Your rank is near the boundary of the admitted range. Probability is below 20%.', strategy:'Fill early in your JoSAA list as high-aspiration choices. Possible but requires luck.' },
+};
+const QUOTA_XAI = {
+  AI: 'All India quota — used by IITs. Rank is from JEE Advanced (AIR).',
+  HS: 'Home State quota — reserved for students who appeared for Class 12 from the NIT\'s home state. Cutoffs are typically 500–1500 ranks more relaxed than OS.',
+  OS: 'Other State quota — for students from other states. More competitive cutoffs than HS.',
+  JK: 'Jammu & Kashmir special quota.',
+  LA: 'Ladakh special quota.',
+  GO: 'Gorkha/Darjeeling special quota.',
+};
+
+function openXAIByIndex(idx) {
+  const row = state._xaiRows?.[idx];
+  if (row) openXAI(row);
+}
+
+function openXAI(row) {
+  const modal = document.getElementById('xai-modal');
+  const prob = Math.round(row.admission_probability * 100);
+  const bandInfo = BAND_XAI[row.band] ?? BAND_XAI.REACH;
+  const quotaInfo = QUOTA_XAI[row.quota] ?? row.quota;
+
+  const header = document.getElementById('xai-header');
+  header.className = `band-header-${row.band}`;
+  header.style.cssText = 'padding:1.5rem;border-radius:20px 20px 0 0;';
+  document.getElementById('xai-institute').textContent = row.institute;
+  document.getElementById('xai-program').textContent = row.program;
+  document.getElementById('xai-badges').innerHTML = `
+    ${bandPillHtml(row.band)}
+    <span class="badge badge-indigo">${tierLabel(row.institute_tier)}</span>
+    ${row.institute_state ? `<span class="badge badge-green">${row.institute_state}</span>` : ''}
+  `;
+
+  document.getElementById('xai-body').innerHTML = `
+    <!-- Probability -->
+    <div>
+      <div class="flex justify-between mb-1">
+        <span class="font-semibold text-gray-700">Admission Probability</span>
+        <span style="font-weight:700;font-size:1.125rem;color:${probColor(row.admission_probability)};">${prob}%</span>
+      </div>
+      ${probBarHtml(row.admission_probability)}
+    </div>
+    <!-- Rank analysis -->
+    <div class="grid-3" style="gap:0.75rem;">
+      ${[['Your Rank',row.rank_used,'#4f46e5'],['Opening Rank',row.opening_rank,'#10b981'],['Closing Rank',row.closing_rank,'#f59e0b']].map(([l,v,c]) =>
+        `<div class="bg-gray-50 text-center" style="border-radius:8px;padding:0.75rem;">
+          <p class="text-xs text-gray-500 mb-1">${l}</p>
+          <p style="font-weight:700;font-size:1.125rem;color:${c};">${formatNum(v)}</p>
+        </div>`).join('')}
+    </div>
+    <!-- Rank gap -->
+    <div class="alert-blue alert flex items-center gap-3">
+      <span style="font-size:1.5rem;">${row.rank_gap >= 0 ? '✅' : '⚠️'}</span>
+      <div>
+        <p class="font-semibold" style="font-size:0.875rem;">Rank gap: ${row.rank_gap >= 0 ? `+${formatNum(row.rank_gap)} (safer side)` : `${formatNum(row.rank_gap)} (beyond closing)`}</p>
+        <p style="font-size:0.75rem;margin-top:2px;">Positive gap means your rank is better than the closing rank. Larger gap = safer admission.</p>
+      </div>
+    </div>
+    <!-- Band XAI -->
+    <div class="band-row-${row.band}" style="border-radius:8px;padding:1rem;">
+      <h3 style="font-weight:700;margin-bottom:0.25rem;color:${bandInfo.color};">Band: ${bandInfo.label}</h3>
+      <p style="font-size:0.875rem;margin-bottom:0.5rem;">${bandInfo.description}</p>
+      <p style="font-size:0.875rem;"><strong>Strategy:</strong> ${bandInfo.strategy}</p>
+    </div>
+    <!-- Quota XAI -->
+    <div class="alert-purple alert">
+      <h3 class="font-bold mb-1">Quota: ${row.quota}</h3>
+      <p style="font-size:0.875rem;">${quotaInfo}</p>
+    </div>
+    ${row.is_supernumerary ? `<div class="alert-pink alert">
+      <h3 class="font-bold mb-1">🎯 Supernumerary Seat</h3>
+      <p style="font-size:0.875rem;">This is an extra seat created specifically for female students — you do NOT compete with the general pool for this seat.</p>
+    </div>` : ''}
+    <!-- Data caveat -->
+    <div class="alert-yellow alert" style="font-size:0.75rem;">
+      ⚠️ <strong>Data note:</strong> Based on 2025 JoSAA OPEN category closing ranks only. Cutoffs shift year-over-year (typically ±500–2000 ranks). Treat probabilities as estimates. Always verify at <strong>josaa.nic.in</strong>.
+    </div>
+  `;
+
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeXAI(event) {
+  if (event && event.target !== document.getElementById('xai-modal') && event.type === 'click') return;
+  document.getElementById('xai-modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeXAI({}); });
+
+// ── UPLOAD ───────────────────────────────────────────────────────────────
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (file) handleFile(file);
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag-over');
+  const file = event.dataTransfer.files[0];
+  if (file) handleFile(file);
+}
+
+function handleFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  const errEl = document.getElementById('u-error');
+  if (!['csv','xlsx','xls'].includes(ext)) {
+    errEl.textContent = 'Please upload a CSV or XLSX file.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  state.uploadFile = file;
+  document.getElementById('drop-placeholder').classList.add('hidden');
+  document.getElementById('drop-file-info').classList.remove('hidden');
+  document.getElementById('drop-file-name').textContent = file.name;
+  document.getElementById('drop-file-size').textContent = `${(file.size/1024).toFixed(1)} KB`;
+  document.getElementById('u-confirm').classList.remove('hidden');
+  document.getElementById('u-upload-btn').removeAttribute('disabled');
+  document.getElementById('u-result').classList.add('hidden');
+}
+
+function removeFile(event) {
+  event.stopPropagation();
+  state.uploadFile = null;
+  document.getElementById('drop-placeholder').classList.remove('hidden');
+  document.getElementById('drop-file-info').classList.add('hidden');
+  document.getElementById('u-confirm').classList.add('hidden');
+  document.getElementById('u-upload-btn').setAttribute('disabled','');
+  document.getElementById('file-input').value = '';
+}
+
+async function uploadCutoffs() {
+  if (!state.uploadFile) return;
+  const btn = document.getElementById('u-upload-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Validating & reloading…';
+  document.getElementById('u-error').classList.add('hidden');
+
+  const form = new FormData();
+  form.append('file', state.uploadFile);
+  try {
+    const res = await fetch(`${API}/upload/cutoffs`, { method:'POST', body: form });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const detail = body.detail;
+      if (detail && typeof detail === 'object') {
+        const cols = detail.available_columns?.length ? ` Your file's columns: ${detail.available_columns.join(', ')}.` : '';
+        throw new Error((detail.message || 'Upload failed') + cols);
+      }
+      throw new Error(typeof detail === 'string' ? detail : 'Upload failed');
+    }
+    const data = await res.json();
+    // Show result
+    document.getElementById('u-result-rows').textContent =
+      `${data.rows_loaded.toLocaleString()} rows loaded across ${data.institutes} institutes and ${data.programs} programs. /predict now uses this data immediately.`;
+    document.getElementById('u-result-backup').textContent =
+      data.backup_created ? 'Previous dataset backed up automatically.' : '';
+    const mapping = Object.entries(data.column_resolution?.mapping ?? {}).map(([f,c]) => `${c} → ${f}`).join('  •  ');
+    const aiNote = data.column_resolution?.llm_used ? ' (AI-assisted)' : '';
+    document.getElementById('u-result-mapping').textContent = `Columns matched${aiNote}: ${mapping}`;
+    const warnsDiv = document.getElementById('u-result-warnings');
+    if (data.quality_warnings?.length) {
+      warnsDiv.classList.remove('hidden');
+      document.getElementById('u-result-warnings-list').innerHTML = data.quality_warnings.map(w => `<li>${w}</li>`).join('');
+    } else warnsDiv.classList.add('hidden');
+    const resultEl = document.getElementById('u-result');
+    resultEl.classList.remove('hidden');
+    resultEl.style.display = 'flex';
+    resultEl.style.flexDirection = 'column';
+  } catch(e) {
+    document.getElementById('u-error').textContent = '⚠️ ' + e.message;
+    document.getElementById('u-error').classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Replace Cutoffs Dataset';
+  }
+}
+
+function downloadTemplate() {
+  const headers = 'Institute,Academic Program Name,Quota,Seat Type,Gender,Opening Rank,Closing Rank';
+  const rows = [
+    'Indian Institute of Technology Bombay,Computer Science and Engineering,AI,OPEN,Gender-Neutral,68,95',
+    'National Institute of Technology Trichy,Electrical Engineering,HS,OBC-NCL,Gender-Neutral,2200,4100',
+  ];
+  const csv = [headers, ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'jee_cutoffs_template.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

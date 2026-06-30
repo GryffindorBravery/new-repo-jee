@@ -1,0 +1,796 @@
+{
+  "version": "2.0",
+  "metadata": {
+    "description": "Advanced adaptive branching questionnaire for JEE counselling — dynamic tree with full interest vector mapping",
+    "min_questions": 4,
+    "max_questions": 8,
+    "estimated_time_minutes": 3
+  },
+  "questions": {
+    "q1_career_vision": {
+      "type": "single_choice",
+      "stage": 1,
+      "text": "Picture yourself at work 5 years from now. Which scene fits best?",
+      "help": "This is your starting point — your answer shapes every question that follows. Be honest, not aspirational.",
+      "branch_label": "Start",
+      "options": [
+        {
+          "id": "tech",
+          "emoji": "💻",
+          "label": "Writing code or building software systems",
+          "description": "Apps, APIs, ML models, distributed systems — anything digital",
+          "next": "q2_tech_depth",
+          "cluster_delta": { "tech_builder": 0.5, "product_builder": 0.15 }
+        },
+        {
+          "id": "research",
+          "emoji": "🔬",
+          "label": "Experimenting in a lab or doing cutting-edge research",
+          "description": "Pushing the boundary of what's known — science, engineering, or computation",
+          "next": "q2_research_type",
+          "cluster_delta": { "researcher": 0.5, "ai_research": 0.15 }
+        },
+        {
+          "id": "leader",
+          "emoji": "📊",
+          "label": "Leading a team or making key business decisions",
+          "description": "Strategy, management, entrepreneurship, or consulting",
+          "next": "q2_leader_type",
+          "cluster_delta": { "leader": 0.4, "entrepreneur": 0.2 }
+        },
+        {
+          "id": "maker",
+          "emoji": "⚙️",
+          "label": "Designing hardware, chips, machines, or physical systems",
+          "description": "Electronics, robotics, aerospace, semiconductors — tangible engineering",
+          "next": "q2_maker_domain",
+          "cluster_delta": { "maker": 0.4, "semiconductor": 0.15 }
+        },
+        {
+          "id": "impact",
+          "emoji": "🌍",
+          "label": "Solving big problems — healthcare, environment, society",
+          "description": "Your work would directly improve lives or the planet",
+          "next": "q2_impact_domain",
+          "cluster_delta": { "biomedical": 0.2, "energy": 0.2, "researcher": 0.15 }
+        },
+        {
+          "id": "explorer",
+          "emoji": "🧭",
+          "label": "Honestly, I'm not sure yet — still figuring it out",
+          "description": "That's completely fine. Let's find out together.",
+          "next": "q2_explorer_school",
+          "cluster_delta": { "explorer": 0.3 }
+        }
+      ]
+    },
+
+    "q2_tech_depth": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Tech Builder Track",
+      "text": "Which area of tech excites you most?",
+      "help": "Think about what you'd want to spend 8 hours a day building or learning.",
+      "options": [
+        {
+          "id": "ai_ml",
+          "emoji": "🤖",
+          "label": "AI, machine learning, large models",
+          "description": "Training models, building intelligent systems, NLP, computer vision",
+          "next": "q3_ai_style",
+          "cluster_delta": { "ai_research": 0.5, "tech_builder": 0.15 }
+        },
+        {
+          "id": "product",
+          "emoji": "📱",
+          "label": "Building products people use every day",
+          "description": "Apps, websites, SaaS, consumer products — shipping to real users",
+          "next": "q3_product_goal",
+          "cluster_delta": { "product_builder": 0.5, "tech_builder": 0.15, "entrepreneur": 0.1 }
+        },
+        {
+          "id": "data",
+          "emoji": "📈",
+          "label": "Data, analytics, business insights",
+          "description": "Data pipelines, dashboards, business intelligence, decision science",
+          "next": "q3_future_plan",
+          "cluster_delta": { "data": 0.55, "tech_builder": 0.15 }
+        },
+        {
+          "id": "infra",
+          "emoji": "☁️",
+          "label": "Large-scale systems, cloud, infrastructure",
+          "description": "Distributed systems, DevOps, backend at scale — millions of users",
+          "next": "q3_future_plan",
+          "cluster_delta": { "tech_builder": 0.5, "infra": 0.25 }
+        },
+        {
+          "id": "security",
+          "emoji": "🔒",
+          "label": "Cybersecurity, privacy, cryptography",
+          "description": "Protecting systems, ethical hacking, secure protocols",
+          "next": "q3_future_plan",
+          "cluster_delta": { "tech_builder": 0.4, "security": 0.35 }
+        }
+      ]
+    },
+
+    "q3_ai_style": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "AI Track",
+      "text": "What kind of AI work draws you most?",
+      "options": [
+        {
+          "id": "theory",
+          "emoji": "🧮",
+          "label": "Understanding WHY models work — theory, math, proofs",
+          "next": "q3_future_plan",
+          "cluster_delta": { "researcher": 0.4, "ai_research": 0.3 }
+        },
+        {
+          "id": "engineering",
+          "emoji": "🏗️",
+          "label": "Training and deploying models at scale",
+          "next": "q3_future_plan",
+          "cluster_delta": { "ai_research": 0.35, "tech_builder": 0.25 }
+        },
+        {
+          "id": "applied",
+          "emoji": "🎯",
+          "label": "Applying AI to real-world domains (healthcare, robotics, etc.)",
+          "next": "q3_future_plan",
+          "cluster_delta": { "ai_research": 0.25, "tech_builder": 0.2, "biomedical": 0.1 }
+        }
+      ]
+    },
+
+    "q3_product_goal": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Product Track",
+      "text": "Where do you see this product going?",
+      "options": [
+        {
+          "id": "startup",
+          "emoji": "🚀",
+          "label": "I want to start my own company someday",
+          "next": "q3_future_plan",
+          "cluster_delta": { "entrepreneur": 0.5, "tech_builder": 0.15 }
+        },
+        {
+          "id": "bigtech",
+          "emoji": "🏢",
+          "label": "Work at a top company — Google, Microsoft, Amazon",
+          "next": "q3_future_plan",
+          "cluster_delta": { "product_builder": 0.35, "tech_builder": 0.25 }
+        },
+        {
+          "id": "india",
+          "emoji": "🇮🇳",
+          "label": "Build for Indian consumers and problems",
+          "next": "q3_future_plan",
+          "cluster_delta": { "product_builder": 0.3, "entrepreneur": 0.2 }
+        }
+      ]
+    },
+
+    "q2_research_type": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Researcher Track",
+      "text": "What kind of mysteries draw you in?",
+      "options": [
+        {
+          "id": "physics",
+          "emoji": "⚛️",
+          "label": "How the universe / matter / energy works — Physics, Quantum",
+          "next": "q3_research_env",
+          "cluster_delta": { "researcher": 0.5, "maker": 0.1 }
+        },
+        {
+          "id": "cs_theory",
+          "emoji": "📐",
+          "label": "Computing theory — algorithms, complexity, cryptography, logic",
+          "next": "q3_research_env",
+          "cluster_delta": { "researcher": 0.4, "ai_research": 0.3 }
+        },
+        {
+          "id": "applied_eng",
+          "emoji": "🛠️",
+          "label": "Engineering solutions to real physical problems",
+          "next": "q3_research_env",
+          "cluster_delta": { "researcher": 0.3, "maker": 0.25 }
+        },
+        {
+          "id": "bio",
+          "emoji": "🧬",
+          "label": "Biology, biotech, or biomedicine",
+          "next": "q3_research_env",
+          "cluster_delta": { "biomedical": 0.4, "researcher": 0.25 }
+        },
+        {
+          "id": "materials",
+          "emoji": "🔩",
+          "label": "Materials, chemistry, nanotechnology",
+          "next": "q3_research_env",
+          "cluster_delta": { "researcher": 0.4, "core_engineering": 0.2 }
+        }
+      ]
+    },
+
+    "q3_research_env": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Research Track",
+      "text": "Where would you ideally do this research?",
+      "options": [
+        {
+          "id": "iit_iisc",
+          "emoji": "🏛️",
+          "label": "IIT / IISc research group in India",
+          "next": "q3_phd_plan",
+          "cluster_delta": { "researcher": 0.3 }
+        },
+        {
+          "id": "abroad",
+          "emoji": "🌎",
+          "label": "Top university abroad — MIT, Stanford, ETH",
+          "next": "q3_phd_plan",
+          "cluster_delta": { "researcher": 0.4, "ai_research": 0.1 }
+        },
+        {
+          "id": "national_lab",
+          "emoji": "🚀",
+          "label": "ISRO / DRDO / national lab",
+          "next": "q3_phd_plan",
+          "cluster_delta": { "researcher": 0.35, "maker": 0.15 }
+        }
+      ]
+    },
+
+    "q3_phd_plan": {
+      "type": "single_choice",
+      "stage": 4,
+      "branch_label": "Research Track",
+      "text": "Do you see yourself pursuing a PhD?",
+      "options": [
+        {
+          "id": "yes_phd",
+          "emoji": "🎓",
+          "label": "Definitely — PhD is my goal",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "researcher": 0.4 }
+        },
+        {
+          "id": "maybe_mtech",
+          "emoji": "📚",
+          "label": "Maybe after MTech / GATE (decide later)",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "researcher": 0.2 }
+        },
+        {
+          "id": "industry_research",
+          "emoji": "💼",
+          "label": "Research-adjacent roles in industry (R&D labs, etc.)",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "researcher": 0.15, "tech_builder": 0.15 }
+        }
+      ]
+    },
+
+    "q2_leader_type": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Leadership Track",
+      "text": "Leadership in what context?",
+      "options": [
+        {
+          "id": "founder",
+          "emoji": "🚀",
+          "label": "Tech startup — I want to be a founder or CTO",
+          "next": "q3_startup_type",
+          "cluster_delta": { "entrepreneur": 0.55, "leader": 0.15 }
+        },
+        {
+          "id": "corporate",
+          "emoji": "🏢",
+          "label": "Corporate management in a big company",
+          "next": "q3_mba_timeline",
+          "cluster_delta": { "leader": 0.5 }
+        },
+        {
+          "id": "consulting",
+          "emoji": "🔍",
+          "label": "Consulting — solving diverse client problems",
+          "next": "q3_future_plan",
+          "cluster_delta": { "leader": 0.4, "entrepreneur": 0.1 }
+        },
+        {
+          "id": "civil",
+          "emoji": "🏛️",
+          "label": "Policy, government, civil services (IAS/IES/PSU)",
+          "next": "q3_future_plan",
+          "cluster_delta": { "leader": 0.25, "core_engineering": 0.25 }
+        }
+      ]
+    },
+
+    "q3_startup_type": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Entrepreneur Track",
+      "text": "What would your startup do?",
+      "options": [
+        {
+          "id": "deeptech",
+          "emoji": "🧪",
+          "label": "Deeptech — AI, hardware, biotech, space",
+          "next": "q3_future_plan",
+          "cluster_delta": { "entrepreneur": 0.3, "tech_builder": 0.2, "researcher": 0.1 }
+        },
+        {
+          "id": "consumer",
+          "emoji": "📱",
+          "label": "Consumer app or marketplace",
+          "next": "q3_future_plan",
+          "cluster_delta": { "entrepreneur": 0.4, "product_builder": 0.25 }
+        },
+        {
+          "id": "b2b",
+          "emoji": "🏗️",
+          "label": "B2B SaaS or enterprise software",
+          "next": "q3_future_plan",
+          "cluster_delta": { "entrepreneur": 0.35, "tech_builder": 0.2 }
+        }
+      ]
+    },
+
+    "q3_mba_timeline": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Management Track",
+      "text": "How long will you work in engineering before MBA?",
+      "options": [
+        {
+          "id": "early",
+          "emoji": "⚡",
+          "label": "3–5 years, then IIM — typical CAT path",
+          "next": "q3_future_plan",
+          "cluster_delta": { "leader": 0.45, "tech_builder": 0.15 }
+        },
+        {
+          "id": "long",
+          "emoji": "🏗️",
+          "label": "5–8 years as senior engineer first",
+          "next": "q3_future_plan",
+          "cluster_delta": { "tech_builder": 0.3, "leader": 0.2 }
+        },
+        {
+          "id": "direct_mba",
+          "emoji": "🎓",
+          "label": "Plan to do MBA right after B.Tech (ISB, etc.)",
+          "next": "q3_future_plan",
+          "cluster_delta": { "leader": 0.6 }
+        }
+      ]
+    },
+
+    "q2_maker_domain": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Maker Track",
+      "text": "Which MAKER domain calls you most?",
+      "options": [
+        {
+          "id": "chips",
+          "emoji": "💾",
+          "label": "Chips and semiconductors — VLSI, ASIC, FPGA",
+          "description": "India's 1.6 lakh crore Semiconductor Mission is creating thousands of VLSI roles",
+          "next": "q3_semiconductor_depth",
+          "cluster_delta": { "semiconductor": 0.6, "maker": 0.1 }
+        },
+        {
+          "id": "mechanical",
+          "emoji": "⚙️",
+          "label": "Mechanical systems — robots, vehicles, propulsion",
+          "next": "q3_mechanical_area",
+          "cluster_delta": { "maker": 0.45, "core_engineering": 0.25 }
+        },
+        {
+          "id": "embedded",
+          "emoji": "🔌",
+          "label": "Embedded systems — IoT, microcontrollers, firmware",
+          "next": "q3_future_plan",
+          "cluster_delta": { "maker": 0.35, "semiconductor": 0.2, "tech_builder": 0.15 }
+        },
+        {
+          "id": "ev_energy",
+          "emoji": "⚡",
+          "label": "Electric vehicles and clean energy systems",
+          "next": "q3_future_plan",
+          "cluster_delta": { "energy": 0.5, "maker": 0.2 }
+        },
+        {
+          "id": "aerospace",
+          "emoji": "🚀",
+          "label": "Space technology, aerospace, propulsion",
+          "next": "q3_future_plan",
+          "cluster_delta": { "maker": 0.4, "researcher": 0.2 }
+        }
+      ]
+    },
+
+    "q3_semiconductor_depth": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Semiconductor Track",
+      "text": "The India Semiconductor Mission is creating massive VLSI jobs. What excites you most?",
+      "options": [
+        {
+          "id": "vlsi_design",
+          "emoji": "🔧",
+          "label": "VLSI design — I want to design chips",
+          "next": "q3_future_plan",
+          "cluster_delta": { "semiconductor": 0.6 }
+        },
+        {
+          "id": "chip_arch",
+          "emoji": "🔬",
+          "label": "Chip architecture and research",
+          "next": "q3_future_plan",
+          "cluster_delta": { "semiconductor": 0.4, "researcher": 0.2 }
+        },
+        {
+          "id": "hw_sw",
+          "emoji": "🔗",
+          "label": "Hardware-software intersection — systems engineering",
+          "next": "q3_future_plan",
+          "cluster_delta": { "semiconductor": 0.3, "tech_builder": 0.25 }
+        }
+      ]
+    },
+
+    "q3_mechanical_area": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Mechanical Track",
+      "text": "Which mechanical evolution excites you?",
+      "options": [
+        {
+          "id": "ev_mech",
+          "emoji": "🚗",
+          "label": "Electric vehicles and clean propulsion",
+          "next": "q3_future_plan",
+          "cluster_delta": { "energy": 0.3, "maker": 0.3 }
+        },
+        {
+          "id": "robotics",
+          "emoji": "🤖",
+          "label": "Robotics and automation",
+          "next": "q3_future_plan",
+          "cluster_delta": { "robotics": 0.5, "maker": 0.15 }
+        },
+        {
+          "id": "aero_propulsion",
+          "emoji": "✈️",
+          "label": "Aerospace and propulsion",
+          "next": "q3_future_plan",
+          "cluster_delta": { "maker": 0.4, "researcher": 0.1 }
+        },
+        {
+          "id": "core_mech",
+          "emoji": "🏗️",
+          "label": "Traditional manufacturing and mechanical design",
+          "next": "q3_future_plan",
+          "cluster_delta": { "core_engineering": 0.5 }
+        }
+      ]
+    },
+
+    "q2_impact_domain": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Impact Track",
+      "text": "Which impact domain resonates most with you?",
+      "options": [
+        {
+          "id": "healthcare",
+          "emoji": "🏥",
+          "label": "Healthcare and medical technology",
+          "next": "q3_bio_role",
+          "cluster_delta": { "biomedical": 0.55, "researcher": 0.1 }
+        },
+        {
+          "id": "climate",
+          "emoji": "🌱",
+          "label": "Environment, climate, sustainable energy",
+          "next": "q3_future_plan",
+          "cluster_delta": { "energy": 0.45, "researcher": 0.1 }
+        },
+        {
+          "id": "agri",
+          "emoji": "🌾",
+          "label": "Agriculture and food security",
+          "next": "q3_future_plan",
+          "cluster_delta": { "core_engineering": 0.25, "researcher": 0.2 }
+        },
+        {
+          "id": "social_tech",
+          "emoji": "👥",
+          "label": "Education tech or social infrastructure",
+          "next": "q3_future_plan",
+          "cluster_delta": { "product_builder": 0.3, "entrepreneur": 0.2 }
+        }
+      ]
+    },
+
+    "q3_bio_role": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Biomedical Track",
+      "text": "What kind of role in healthcare appeals to you?",
+      "options": [
+        {
+          "id": "medical_devices",
+          "emoji": "🔬",
+          "label": "Build medical devices and diagnostics",
+          "next": "q3_future_plan",
+          "cluster_delta": { "biomedical": 0.55 }
+        },
+        {
+          "id": "biotech",
+          "emoji": "🧬",
+          "label": "Biotech / pharma research",
+          "next": "q3_future_plan",
+          "cluster_delta": { "biomedical": 0.35, "researcher": 0.25 }
+        },
+        {
+          "id": "health_data",
+          "emoji": "📊",
+          "label": "Health data, AI-driven diagnostics, informatics",
+          "next": "q3_future_plan",
+          "cluster_delta": { "biomedical": 0.3, "ai_research": 0.25 }
+        }
+      ]
+    },
+
+    "q2_explorer_school": {
+      "type": "single_choice",
+      "stage": 2,
+      "branch_label": "Explorer Track",
+      "text": "You're undecided — let's find your direction. What did you most enjoy in school?",
+      "options": [
+        {
+          "id": "math_cs",
+          "emoji": "🧮",
+          "label": "Math, logic, and problem-solving (including programming)",
+          "next": "q2_tech_depth",
+          "cluster_delta": { "tech_builder": 0.25, "explorer": 0.1 }
+        },
+        {
+          "id": "physics_exp",
+          "emoji": "⚛️",
+          "label": "Physics experiments and figuring out HOW things work",
+          "next": "q2_research_type",
+          "cluster_delta": { "maker": 0.15, "researcher": 0.15, "explorer": 0.1 }
+        },
+        {
+          "id": "bio_chem",
+          "emoji": "🧪",
+          "label": "Biology, chemistry — the science of living things",
+          "next": "q2_impact_domain",
+          "cluster_delta": { "biomedical": 0.15, "researcher": 0.1 }
+        },
+        {
+          "id": "everything",
+          "emoji": "🌈",
+          "label": "I liked everything — genuinely undecided",
+          "next": "q3_generalist_goal",
+          "cluster_delta": { "explorer": 0.4 }
+        }
+      ]
+    },
+
+    "q3_generalist_goal": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": "Explorer Track",
+      "text": "In 10 years, what would you most want people to say about you?",
+      "options": [
+        {
+          "id": "brilliant",
+          "emoji": "🧠",
+          "label": "\"A brilliant engineer or scientist\"",
+          "next": "q4_college_vs_branch",
+          "cluster_delta": { "researcher": 0.25, "tech_builder": 0.2 }
+        },
+        {
+          "id": "entrepreneur_g",
+          "emoji": "💡",
+          "label": "\"A successful entrepreneur\"",
+          "next": "q4_college_vs_branch",
+          "cluster_delta": { "entrepreneur": 0.4, "leader": 0.15 }
+        },
+        {
+          "id": "professional",
+          "emoji": "💼",
+          "label": "\"A well-paid professional at a top company\"",
+          "next": "q4_college_vs_branch",
+          "cluster_delta": { "tech_builder": 0.3, "product_builder": 0.15 }
+        },
+        {
+          "id": "change",
+          "emoji": "🌍",
+          "label": "\"Someone who changed something important\"",
+          "next": "q4_college_vs_branch",
+          "cluster_delta": { "biomedical": 0.15, "energy": 0.15, "researcher": 0.1 }
+        }
+      ]
+    },
+
+    "q4_college_vs_branch": {
+      "type": "single_choice",
+      "stage": 4,
+      "branch_label": "Explorer Track",
+      "text": "Since you're open to many directions: what matters more to you?",
+      "options": [
+        {
+          "id": "college",
+          "emoji": "🏛️",
+          "label": "College brand is everything — IIT > everything else",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "explorer": 0.2 }
+        },
+        {
+          "id": "branch",
+          "emoji": "📚",
+          "label": "Branch fit matters more — I'd rather study what I love",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "explorer": 0.15 }
+        },
+        {
+          "id": "both_equal",
+          "emoji": "⚖️",
+          "label": "Both equally — I want a great college AND a good branch",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "explorer": 0.2 }
+        }
+      ]
+    },
+
+    "q3_future_plan": {
+      "type": "single_choice",
+      "stage": 3,
+      "branch_label": null,
+      "text": "After B.Tech, what's your most likely long-term plan?",
+      "help": "This shapes how we weight your recommendations. Don't overthink it — your top choice is fine.",
+      "options": [
+        {
+          "id": "industry",
+          "emoji": "💼",
+          "label": "Directly into industry / software / tech job",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "tech_builder": 0.15, "product_builder": 0.1 }
+        },
+        {
+          "id": "ms_abroad",
+          "emoji": "🌎",
+          "label": "MS / PhD abroad — US, Europe, Canada",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "researcher": 0.25, "ai_research": 0.1 }
+        },
+        {
+          "id": "mtech_gate",
+          "emoji": "📚",
+          "label": "MTech in India via GATE (IITs, NITs)",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "researcher": 0.15 }
+        },
+        {
+          "id": "mba_cat",
+          "emoji": "📊",
+          "label": "MBA — IIM / CAT / GMAT path",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "leader": 0.3 }
+        },
+        {
+          "id": "startup",
+          "emoji": "🚀",
+          "label": "Start my own company",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "entrepreneur": 0.35 }
+        },
+        {
+          "id": "govt",
+          "emoji": "🏛️",
+          "label": "Government / PSU / civil services",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "core_engineering": 0.2, "leader": 0.1 }
+        },
+        {
+          "id": "undecided",
+          "emoji": "🔮",
+          "label": "Keeping options open for now",
+          "next": "q4_geo_pref",
+          "cluster_delta": { "explorer": 0.1 }
+        }
+      ]
+    },
+
+    "q4_geo_pref": {
+      "type": "single_choice",
+      "stage": 4,
+      "branch_label": null,
+      "text": "Any geographic preference for your college location?",
+      "options": [
+        {
+          "id": "home_state",
+          "emoji": "🏠",
+          "label": "Must stay close to home / home state only",
+          "next": "q5_concerns",
+          "cluster_delta": {}
+        },
+        {
+          "id": "metro",
+          "emoji": "🌆",
+          "label": "Prefer a metro city — Mumbai, Delhi, Hyderabad, Bangalore",
+          "next": "q5_concerns",
+          "cluster_delta": {}
+        },
+        {
+          "id": "anywhere",
+          "emoji": "🗺️",
+          "label": "Open to anywhere in India — location doesn't matter",
+          "next": "q5_concerns",
+          "cluster_delta": {}
+        }
+      ]
+    },
+
+    "q5_concerns": {
+      "type": "single_choice",
+      "stage": 5,
+      "branch_label": null,
+      "text": "Finally — what's your biggest concern or priority?",
+      "help": "This helps us emphasize the right factors in recommendations.",
+      "options": [
+        {
+          "id": "placement",
+          "emoji": "💰",
+          "label": "Campus placement quality — highest package possible",
+          "next": null,
+          "cluster_delta": { "product_builder": 0.1, "tech_builder": 0.1 }
+        },
+        {
+          "id": "research",
+          "emoji": "🔬",
+          "label": "Research output and PhD pipeline quality",
+          "next": null,
+          "cluster_delta": { "researcher": 0.15 }
+        },
+        {
+          "id": "fees",
+          "emoji": "💸",
+          "label": "Fee structure — I need affordable options",
+          "next": null,
+          "cluster_delta": {}
+        },
+        {
+          "id": "flexibility",
+          "emoji": "🔄",
+          "label": "Branch flexibility — ability to switch or add specialisations",
+          "next": null,
+          "cluster_delta": { "explorer": 0.1 }
+        },
+        {
+          "id": "campus_life",
+          "emoji": "🏕️",
+          "label": "Campus life, location, infrastructure quality",
+          "next": null,
+          "cluster_delta": {}
+        }
+      ]
+    }
+  }
+}

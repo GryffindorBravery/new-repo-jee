@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "description": "Per-institute-type quota rules. Used by quota_router to determine which quota rows apply to a given student.",
+  "IIT": {
+    "valid_quotas": ["AI"],
+    "quota_explanation": "All IITs use only All-India (AI) quota. JEE Advanced rank required.",
+    "uses_home_state": false,
+    "uses_other_state": false,
+    "special_quotas": []
+  },
+  "NIT": {
+    "valid_quotas": ["HS", "OS", "JK", "LA", "GO"],
+    "quota_explanation": "NITs reserve ~50% seats for Home State (HS) students and ~50% for Other State (OS). JK/LA/GO are special regional quotas.",
+    "uses_home_state": true,
+    "uses_other_state": true,
+    "special_quotas": {
+      "JK": {"description": "For students who appeared for Class 12 from Jammu & Kashmir", "applicable_states": ["Jammu and Kashmir"]},
+      "LA": {"description": "For students who appeared for Class 12 from Ladakh", "applicable_states": ["Ladakh"]},
+      "GO": {"description": "For Gorkha students from Darjeeling/Sikkim/Gorkhaland region", "applicable_states": ["West Bengal", "Sikkim"]}
+    },
+    "home_state_definition": "The state where the student appeared for Class 12 board exam, NOT domicile or birthplace."
+  },
+  "IIIT": {
+    "valid_quotas": ["AI"],
+    "quota_explanation": "Most IIITs use All-India quota only. Some have special arrangements (verified via web search).",
+    "uses_home_state": false,
+    "uses_other_state": false,
+    "special_quotas": []
+  },
+  "GFTI_OTHER": {
+    "valid_quotas": ["AI", "HS", "OS"],
+    "quota_explanation": "GFTIs have varied quota policies per institute. Web search agent verifies non-standard cases.",
+    "uses_home_state": true,
+    "uses_other_state": true,
+    "special_quotas": []
+  }
+}

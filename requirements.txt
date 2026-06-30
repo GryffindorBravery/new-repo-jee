@@ -1,0 +1,42 @@
+# Core
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# Data
+pandas
+openpyxl
+
+# Configuration
+python-dotenv
+pyyaml
+
+# LLM (Groq)
+groq
+httpx
+
+# Web Search (free, no API key required)
+ddgs                   # DuckDuckGo search (was: duckduckgo-search)
+
+# Orchestration
+langgraph
+langchain-core
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
+
+# Logging
+loguru
+
+# PDF generation
+reportlab
+
+# Production
+gunicorn
+
+# Optional: Redis for session storage
+#redis
